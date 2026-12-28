@@ -1,0 +1,930 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#190e15"><title>笼中星光 · 今晚谁先开口</title><link rel="icon" href="me.webp"><link rel="preload" as="image" href="cover.webp"><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--safe:env(safe-area-inset-bottom,0px);--top:env(safe-area-inset-top,0px);--ink:#fff1df;--pale:#dec9ba;--accent:#f2c793;--line:#ae8e704d;--wood:#281c21;--serif:"Songti SC",STSong,"Noto Serif CJK SC","Noto Serif SC",SimSun,serif;--kai:"Kaiti SC",STKaiti,KaiTi,var(--serif);--fs:18px;color-scheme:dark;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#160d12;-webkit-text-size-adjust:100%}
+html,body,#shell,#app{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:radial-gradient(ellipse at center,#5c332d,#130c11 80%);height:100vh;height:100dvh}
+body:before{content:"";position:fixed;inset:-50px;background:linear-gradient(#140b1199,#12080dba),url(cover.webp) center 45%/cover;filter:blur(34px);opacity:.6}
+#shell{max-width:min(680px,max(59vh,512px));margin:auto;position:relative;box-shadow:0 0 125px #09050a9e}
+#app{position:relative;isolation:isolate;display:flex;flex-direction:column;background:#170f12}
+img,svg{display:block;flex:none;user-select:none;-webkit-user-drag:none}img{object-fit:cover}
+h1,h2,h3,p{margin:0}button,input{border:0;color:inherit;font:inherit;min-width:0}
+button{display:flex;align-items:center;justify-content:center;gap:7px;padding:0;cursor:pointer;background:none;transition:filter .2s,transform .2s,border-color .2s;line-height:1.5;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.55}button:enabled:active{transform:scale(.982)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,small,p{overflow-wrap:anywhere}
+small{font-size:13px;display:block;color:var(--pale)}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.34}
+h3{font:600 17px/1.5 var(--serif);margin:22px 0 11px;color:var(--accent)}
+.hidden{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.bg,.shade,.veil,.paper,.dust{width:100%;height:100%;position:absolute;inset:0;z-index:-2;pointer-events:none}
+.bg{object-position:50% 34%}.veil,.shade{z-index:-1}
+.round{width:40px;height:40px;border-radius:50%;background:#1c121578;border:1px solid #eacfaa45;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header,.storyhead,.hud,.hud>div,.hudtools,.shelf,footer,.duo,.pair,.slot,.profile{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,.storyhead{padding:calc(16px + var(--top)) 19px 0}
+.titlepage .bg{object-position:50% top;object-fit:fill}
+.titlepage .veil{background:linear-gradient(0deg,#140810ed,transparent 41%,transparent 83%,#170d1012)}
+.titleContent{width:min(78%,365px);margin:auto auto 0;text-align:center;padding-bottom:calc(clamp(18px,4.5vh,60px) + var(--safe));text-shadow:0 1px 8px #0d080b}
+.tagline{font:17px/1.75 var(--kai);letter-spacing:3px;margin-bottom:clamp(15px,3vh,38px);color:#fff4d9}
+.gold,.solid,.plain,.minor,.answer,.choice{background:linear-gradient(105deg,#f9dab1,#eab881 60%,#ffddb2);color:#391e1a;border:1px solid #ffdbb0;min-height:50px;border-radius:7px;padding:11px 15px;font-weight:500}
+.gold,.solid{font-family:var(--serif);letter-spacing:2px;font-size:17px;width:100%;font-weight:600;box-shadow:0 6px 20px #1d0e1640,inset 0 0 0 3px #f2d8ac,inset 0 0 0 4px #ab785874}
+.gold{border-radius:60px;height:55px;font:600 22px var(--kai);letter-spacing:6px;position:relative}
+.gold:before,.gold:after{position:absolute;content:"✦";font-size:14px;color:#885633;left:22px}
+.gold:after{right:16px;left:auto}.saveline{color:#efd7b6;font:14px var(--serif);margin-top:12px}
+.shelf{margin-top:14px;gap:6px}.shelf button,footer button{font-size:14px;gap:4px;min-height:43px;color:#f2dabe}
+.shelf button.round{min-height:37px;height:37px;width:37px}
+.titleContent,.intro,.finish,.incoming{animation:appear .5s ease-out}
+.dust i{position:absolute;display:block;height:3px;width:3px;border-radius:50%;box-shadow:0 0 8px #ffbc63;background:#ffe1ae;animation:fire 9s infinite ease-in-out}
+@keyframes fire{0%,100%{opacity:0;transform:translate(0,24px)}50%{opacity:.95}94%{opacity:0;transform:translate(-18px,-115px)}}
+@keyframes appear{from{transform:translateY(9px);opacity:.15}to{transform:translateY(0);opacity:1}}
+@keyframes pan{from{transform:scale(1)}to{transform:scale(1.046)}}
+.shot{animation:pan 24s ease-out forwards;transform-origin:50% 32%}
+.face{width:46px;height:46px;object-position:center 28%;border-radius:50%;border:1px solid #edd19e99}
+.setup .bg{height:65%;object-position:center 14%}.setupbody{overflow:auto;flex:1;background:linear-gradient(0deg,#1d1218 0 49%,transparent 83%,#170d1244)}
+.setup header{letter-spacing:3px;font:15px var(--serif)}
+.intro{padding:38px 23px calc(30px + var(--safe));margin-top:clamp(50px,12vh,185px);background:linear-gradient(transparent,#1d1218ed 14%,#1d1218 23%)}
+.intro h1{font-size:27px;margin:4px 0 10px}.intro>small{letter-spacing:3px;color:#ffdeb0;text-shadow:0 1px 5px #120c0c}
+.intro p,.pad p{font-size:16px;line-height:1.8;color:#eadbd3;margin:10px 0 18px}
+.inputrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-block-start:1px solid var(--line)}
+.inputrow label{flex:1;min-width:0;font-size:14px;color:var(--pale)}
+.inputrow input{display:block;width:100%;font:18px/1.6 var(--serif);background:none;color:var(--ink);padding:3px 0;border-bottom:1px solid #ddb48677;border-radius:0}
+.trait{border:1px solid var(--line);background:#fff2d808;justify-content:flex-start;gap:12px;text-align:left;padding:12px;border-radius:7px;width:100%;margin:8px 0}
+.trait b{flex:none;font:600 16px var(--serif)}.trait span{color:var(--pale);font-size:14px}
+.marked{border-color:#f0c58b!important;color:#f2c793!important;background:#ffcf9220!important}.intro>.solid{margin-top:19px}
+.shade{background:linear-gradient(#160b107d,transparent 19%,transparent 40%,#0c070a58 57%,#10090dcc 74%,#110a0ef5)}
+.storyhead{font-size:14px;text-shadow:0 1px 6px #16080b;letter-spacing:1px;z-index:1}
+.storyhead b{font-family:var(--serif);color:#ffe3b2}
+.stage{margin-top:auto;background:linear-gradient(transparent,#160d1055 40%,#140b1099);padding:25px clamp(21px,6vw,32px) var(--safe);max-height:80%;overflow-y:auto;scrollbar-width:none}
+.stage p{line-height:1.9;letter-spacing:.05em;font-family:var(--serif);font-size:var(--fs);color:#fff9ee;text-shadow:0 2px 6px #060506,0 0 13px #12090e}
+.actor{display:flex;align-items:center;gap:10px;color:#ffda9b;letter-spacing:3px;font:600 18px/1.65 var(--serif);margin-bottom:9px;text-shadow:0 2px 5px #08070a}
+.actor:after{content:"";width:62px;height:1px;background:linear-gradient(90deg,#f4c589a6,transparent)}
+.advance{display:flex;justify-content:flex-end;align-items:center;min-height:62px}
+.advance button{min-height:48px;padding-left:18px;color:#f0c995;letter-spacing:2px;font-size:14px}
+.advance button b{font-weight:400}.advance svg{animation:blink 2.5s ease-in-out infinite}
+@keyframes blink{50%{opacity:.3;transform:translateX(3px)}}
+.choices{display:grid;gap:9px;margin:20px 0 18px}
+.choice{display:flex;flex-direction:column;width:100%;gap:5px;text-align:center;border:1px solid #cca87899;background:linear-gradient(95deg,#201617df,#3d2924ea,#201617de);font-family:var(--serif);color:#ffebc8;font-size:clamp(16px,var(--fs),19px);line-height:1.5;min-height:53px;box-shadow:inset 0 0 0 3px #23171a99,inset 0 0 0 4px #d5ad7924}
+.choice small{display:flex;align-items:center;justify-content:center;gap:5px;color:#fff}
+.choice:disabled{opacity:.72;filter:grayscale(1)}
+footer{padding:3px 0 9px;border-top:1px solid #ffe1b526;gap:4px}
+footer button{color:#e6d2bc;padding:3px}
+.incoming{position:absolute;top:calc(80px + var(--top));left:6%;right:6%;display:grid;grid-template-columns:auto 1fr;gap:3px 13px;align-items:center;padding:13px 16px;background:#23191edb;border-radius:17px;border:1px solid var(--line);backdrop-filter:blur(15px)}
+.incoming img{grid-row:1/3}.incoming span{font-size:14px;color:var(--pale)}
+.finish{margin-top:auto;padding:20px 26px calc(26px + var(--safe))}.finish h1{font-size:36px;letter-spacing:4px;margin:12px 0 15px}.finish small{color:#f3c58e;letter-spacing:3px}
+.caption{font-size:14px;color:var(--pale);margin:7px 0 22px}
+.finish .duo{margin-top:13px}
+@media(max-aspect-ratio: 3/5){
+.titlepage .bg{height:93%;width:100%;object-fit:cover;object-position:center top;mask-image:linear-gradient(black 69%,transparent 99%)}
+.titlepage{background:linear-gradient(#261415,#13080c)!important}}
+@media(max-aspect-ratio: 12/23){.titlepage .bg{height:auto;aspect-ratio:992/1586;top:4%;mask-image:linear-gradient(transparent,#000 5%,black 79%,transparent)}}
+@media(min-aspect-ratio: 3/5){.titlepage .bg{object-fit:cover;object-position:50% 0%}}
+
+.hub .shade{background:linear-gradient(#100a10ad,#180d14a6 25%,#2e151a33 43%,#180d14a6 66%,#120b11fb)}
+.hub .bg{object-position:55% 50%}
+.hud{padding:calc(9px + var(--top)) 14px 9px;background:#140d134f;gap:4px;border-bottom:1px solid #fae2c61a}
+.hud .round{width:36px;height:36px;flex:none}.hudtxt{font-size:14px;min-height:40px;color:#ffebd0;white-space:nowrap}
+.hud>div{gap:5px}.hubmid{margin:clamp(18px,4vh,70px) 23px 0;text-shadow:0 1px 8px #190d13}
+.stamp{font:14px/1.6 var(--serif);color:#ffe2b3;letter-spacing:3px;margin-bottom:3px}
+.hub h1{font:500 clamp(27px,5.2vh,37px)/1.4 var(--kai);letter-spacing:3px}
+.ticket,.contact{display:flex;align-items:center;background:#21161ac2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #d6b38963;box-shadow:0 5px 25px #160e1433;text-align:left;border-radius:9px}
+.ticket{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 17px;margin-top:15px;border-left:3px solid #d6ad73}
+.ticket span{font-size:14px;letter-spacing:2px;color:#f0c689}
+.ticket strong,.contact strong{font-size:16px;font-weight:500}
+.hubfoot{margin-top:auto;padding:12px 17px 0}
+.contact{width:100%;padding:11px 13px;gap:12px}
+.contact>span{flex:1;min-width:0}.contact small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.spots button{position:relative;isolation:isolate;overflow:hidden;border-radius:6px;border:1px solid #d2b28785;min-height:clamp(78px,13vh,142px);padding:8px 1px;align-items:flex-end}
+.spots img{position:absolute;inset:0;z-index:-2;width:100%;height:100%}.spots button:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 23%,#10090bea)}
+.spots b{font-size:14px;letter-spacing:1px;font-family:var(--serif);text-shadow:0 1px 5px #050307}
+nav{display:flex;justify-content:space-around;align-items:center;gap:7px;padding:10px 0 calc(7px + var(--safe))}
+nav button{position:relative;flex-direction:column;font-size:14px;min-height:51px;flex:1;gap:3px;color:#d8c8bc}
+nav button:first-child{color:#ffd9a1}
+nav b{position:absolute;top:0;left:57%;font-size:12px;border-radius:100%;height:16px;min-width:16px;line-height:16px;color:#fff;background:#a73332}
+dialog{margin:auto;width:min(94vw,490px);max-width:100%;max-height:87vh;max-height:87dvh;padding:0;color:var(--ink);background:linear-gradient(150deg,#38252a,#1c141a 55%);border:1px solid #d9ac7670;border-radius:18px;overflow:hidden;box-shadow:0 22px 90px #0a060b7a}
+dialog[open]{display:flex;flex-direction:column;animation:appear .18s ease-out}
+dialog::backdrop{background:#11090fac;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+dialog header{padding:12px 15px;flex:none;border-bottom:1px solid var(--line);color:#f8d7a9}
+dialog header>svg{margin-inline:9px}dialog h2{font-size:20px;letter-spacing:2px}
+.pad{padding:19px;overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#926e61 transparent}
+.pad>:first-child{margin-top:0}.pad p.dim{font-size:14px;color:var(--pale)}
+.pad p strong{font-weight:500;color:var(--accent)}.pad>.solid{margin-top:17px}
+.pad .row,.slot,.pair{min-height:59px;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--line)}
+.pad .row{gap:13px;justify-content:flex-start}.row:last-child{border:0}
+.row i{color:#f0c68c;display:flex;align-items:center;justify-content:center;width:42px;flex:none;height:42px;background:#f3d29d0f;border-radius:11px}
+.row span,.slot>div{min-width:0;flex:1}.row span strong,.slot b,.pair strong{font-weight:500}
+.row em{font-style:normal;font-size:13px;color:var(--accent)}
+.row>svg{color:#dfb980}.row img{height:43px;width:43px;border-radius:9px}.row img.face{border-radius:50%}.row small{font-size:14px;margin-top:2px}
+.banner{height:145px;overflow:hidden;position:relative;margin-bottom:10px;background:#271b1c;border-radius:9px}
+.banner img{width:100%;height:100%;object-position:center 30%;mask-image:linear-gradient(black 30%,#0005)}.banner span{position:absolute;bottom:12px;left:15px;color:#fff3d4;text-shadow:0 1px 6px #120c0d}
+.meter{width:60%;height:5px;border-radius:8px;background:#502f33}.meter b{display:block;height:100%;background:var(--accent);border-radius:inherit}
+.profile{justify-content:flex-start;gap:15px}.profile .face{width:63px;height:63px}.profile b{font:21px var(--serif)}
+.pillbox{display:flex;flex-wrap:wrap;gap:8px}.pillbox small{font-size:14px;padding:4px 9px;border:1px solid var(--line);color:var(--accent);border-radius:5px}
+.plain,.minor,.answer{color:#fbd9b2;background:#fcdeb20d;border-color:#e6b98c68;font-size:15px}
+.minor{font-size:14px;min-width:42px;min-height:42px;padding:7px 11px}
+.duo{gap:7px}.duo button{flex:1;white-space:nowrap}.pair input{max-width:62%;accent-color:#e1ac79}
+.handset{position:relative;overflow:hidden;isolation:isolate;border-radius:16px;padding:22px 14px 24px;border:1px solid var(--line);background:#21141b}
+.handset .paper{opacity:.6;filter:blur(2px)}.clock{text-align:center;font:44px/1.2 Georgia,serif}.clock small{color:var(--ink);margin-top:9px;font:14px var(--serif)}
+.apps{margin-top:29px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 7px}
+.apps button{font-size:14px;flex-direction:column;gap:6px}.apps i{background:linear-gradient(140deg,#823743,#421b28);border:1px solid #edcb9766;border-radius:16px;width:54px;height:54px;display:grid;place-items:center;color:#fbdcaa}
+.apps button:nth-child(2n) i{background:linear-gradient(150deg,#514344,#271924)}
+.apps button:nth-child(4n) i{background:linear-gradient(150deg,#274041,#191d2a)}
+.pad:has(.chatlog){display:flex;flex-direction:column;overflow:hidden;padding:0;max-height:73dvh}
+.chatlog{padding:0 15px 13px;overflow-y:auto;min-height:94px;max-height:44vh;overscroll-behavior:contain}
+.time{font-size:13px;color:#beaa9f;text-align:center;padding:12px 0 3px}.bubble{display:flex;align-items:flex-start;gap:10px;margin:12px 0}.bubble .face{width:35px;height:35px}
+.bubble span{padding:9px 12px;border-radius:3px 14px 14px 14px;max-width:80%;font-size:16px;line-height:1.65;background:#443438;color:#fff3de}
+.bubble.mine{flex-direction:row-reverse}.bubble.mine span{background:#865454;border-radius:14px 3px 14px 14px}
+.say{display:grid;gap:7px;padding:12px 15px 17px;border-top:1px solid var(--line);flex:none;max-height:40vh;overflow:auto}
+.answer{font-size:15px;min-height:42px;padding:8px 10px}
+.debit{padding:22px 18px;background:radial-gradient(ellipse at 100% 90%,#b466498a,transparent 65%),linear-gradient(120deg,#743a38,#2f151e);border:1px solid #edbd7c7d;border-radius:13px}
+.debit h2{font:34px/1.8 Georgia;letter-spacing:1px}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:20px}
+.gallery img{width:100%;aspect-ratio:2/3;border-radius:8px}.stillpic{width:100%;max-height:58dvh;object-fit:contain}
+#notice{position:fixed;left:50%;bottom:calc(78px + var(--safe));transform:translateX(-50%);width:max-content;max-width:85vw;pointer-events:none;opacity:0;background:#f9e2be;color:#291416;padding:10px 20px;border-radius:8px;font-size:14px;text-align:center;z-index:4;transition:opacity .23s}#notice.on{opacity:1}
+@media(max-height:700px){.hubmid{margin-top:10px}.ticket{padding:8px 14px;margin-top:8px}.tagline{margin-bottom:10px;font-size:15px}.hub h1{font-size:25px}.spots{margin:8px 0}.contact{padding:7px 11px}.stage p{line-height:1.7}.stage{padding-top:10px}.choices{gap:6px;margin:10px 0}.choice{font-size:16px;min-height:42px;padding:8px 12px}.incoming{top:58px}.titleContent{padding-bottom:14px}}
+@media(max-width:355px){.hud{padding-inline:7px}.hud .round{width:32px;height:32px}.hudtxt{font-size:13px}.shelf button{font-size:13px}.titleContent{width:88%}.stage,.pad{padding-inline:14px}.slot .minor,.pair .minor{padding:7px}.hubfoot{padding-inline:12px}}
+@media(max-height:570px){#app.hub{overflow-y:auto}.hub .bg,.hub .shade{min-height:610px}.titlepage .bg{object-position:center 21%}.titleContent{padding-bottom:8px}.tagline{display:none}}
+@media(min-width:750px){.titlepage .bg{object-fit:cover;object-position:50% 0%}.titleContent{padding-bottom:4vh}}
+@media(hover:hover){button:enabled:hover{filter:brightness(1.18);border-color:#ffdaa1}.row:enabled:hover{color:var(--accent)}}
+.nomove *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="shell"><main id="app"></main><div id="notice" role="status"></div></div><dialog id="pop" aria-label="选项"></dialog><audio id="music" preload="none" loop src="score.mp3"></audio><script>'use strict';const I={
+ home:'M3 11L12 3l9 8M5 10v10h5v-6h4v6h5V10',
+ back:'M5 12h15M12 5l-7 7 7 7',next:'M3 12h17m-7-7 7 7-7 7',
+ rewind:'M3 5v6h6M3.5 11A8.5 8.5 0 1 1 6 18M12 7v5l4 2',
+ setting:'M3 6h6m4 0h8M3 12h11m4 0h3M3 18h3m4 0h11M13 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M10 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ music:'M9 17V6l11-3v12M9 17c0 4-7 5-7 1s7-5 7-1M20 15c0 4-7 5-7 1s7-5 7-1M9 9l11-3',
+ mute:'M9 17v-4M9 6l11-3v10M9 17c0 4-7 5-7 1s7-5 7-1M19 18c-2 2-6 1-6-1a3 3 0 0 1 1-2M3 3l18 18',
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M6 9l2 .4m8 0 2-.4',
+ save:'M4 4h16v5H4zM5 9v11h14V9M9 13h6',
+ people:'M15 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M3 20q1-6 8-6t8 6M18 5q5 3 1 7m0 2q3 1 3 5',
+ fan:'M12 19 2 9Q12-3 22 9L12 19zm0 0L7 5m5 14L17 5M9 21l3-2 3 2M12 4v15',
+ scroll:'M6 17V5q0-2 2-2h11q2 0 2 2v2h-4M19 3q-2 0-2 2v14q0 2-2 2H5q-2 0-2-4h10q0 4 2 4M9 8h5m-5 4h5',
+ close:'M5 5l14 14M19 5 5 19',lock:'M5 11h14v10H5zM8 11V8a4 4 0 1 1 8 0v3M12 15v2',
+ pen:'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4M13 21h8',
+ random:'M3 8a9 9 0 0 1 17-1M20 3v5h-5M21 16a9 9 0 0 1-17 1M4 21v-5h5',
+ star:'M12 1c1 8 3 10 10 11-7 1-9 3-10 11C11 15 9 13 2 12 9 11 11 9 12 1Z',
+ pin:'M19 10q0 5-7 12-7-7-7-12a7 7 0 0 1 14 0m-5 0a2 2 0 1 0-4 0 2 2 0 0 0 4 0',
+ bag:'M6 7h12M9 7 6 3l6 1 6-1-3 4m-7 0C7 9 3 12 3 16c0 7 18 7 18 0 0-4-4-7-5-9M11 7l-1 6m3-6 2 4',
+ gem:'M12 2 3 10l9 12 9-12zM3 10h18M12 2 8 10l4 12 4-12z',
+ heart:'M12 21C-7 8 7-1 12 7c5-8 19 1 0 14Z',
+ view:'M2 12Q12-3 22 12 12 27 2 12Zm14 0a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+}
+const icon=(key,n=20)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${I[key]}"/></svg>`
+
+const TALKS = [
+  {
+    who:'xu', title:'猫的保险', day:1,
+    rounds:[
+      ['{小名}，猫的保险填到紧急联系人了。填你，还是填我？',[
+        ['填我呀。怎么说我也是它亲妈。','嗯。亲妈上回进组关机，接它下树的是我。',{self:1}],
+        ['填你。它听见你喊全名，能自己进航空箱。','它怕我念完名字，下一步就要开会。',{love:2}],
+        ['你先告诉我，它又干什么了？','没事。今早我系鞋带，它从洗衣机里伸了只手出来。我觉得该办了。',{}]
+      ]],
+      ['我问过了，能留两个人。还有一栏，问它平时最依赖谁。',[
+        ['谁开罐头就依赖谁，咱俩别太把自己当回事。','有道理。我下回空手回家，看看你俩谁先来接我。',{self:2}],
+        ['你。它连睡觉都要占你半边枕头。','它占的那半边，我原来另有安排。',{love:2}],
+        ['我一出门它就趴在门口等，当然是我。','这条我作证。有时候旁边还坐着个陪它等的。',{love:3}]
+      ]],
+      ['最后要一张正面照。你发来的八张，怎么全是它的后脑勺？',[
+        ['你举着零食站我背后，我喊三二一。','拍到了。先别删最后那张，镜子里有咱俩，挺好。',{love:2}],
+        ['我学一次它开饭的声音，你抓拍。','……你刚刚是用嘴学的电动开罐器？再来一遍，我刚才光顾着看你了。',{skill:2}],
+        ['把镜头翻过来，给它看看自己。','不动了。行，拍好了。家里爱照镜子的果然有两位。',{self:1,love:1}]
+      ]]
+    ]
+  },
+  {
+    who:'xu', title:'电影暂停键', day:1,
+    rounds:[
+      ['上次你看的那部电影，我补完了。有个地方想问你。男主都跑到车站了，为什么只说一句“一路顺风”？',[
+        ['因为是你拿着遥控器，女主一回头你就按了暂停。','我以为她嘴在动，想看清她说什么。后来发现她在嚼口香糖。',{love:1}],
+        ['舍不得人家走，又没想好拿什么留她。','那他这十八个月过得也够没效率的。',{skill:2}],
+        ['换成你，你会站在站台上大喊吗？','不会。太吵，她听不清。我会走到她面前。',{love:2}]
+      ]],
+      ['那就当我在车站。你提着箱子，我说“车上有饭，别饿着”。这句话听着怎么样？',[
+        ['像车站广播。后面是不是还有一句“当心站台间隙”？','……原来你上次在高铁站笑了那么久，是笑这个。',{self:2}],
+        ['你先帮我把箱子放好，再轻一点说。','放好了。现在我站在你身边说，声音这么低，听得见吗？',{love:2}],
+        ['我会问，你怎么知道我没吃饭？','因为你赶车的时候，连温水都只来得及喝半杯。',{love:2}]
+      ]],
+      ['导演，现在火车要开了。给我一句能让你回头的台词。',[
+        ['“{我}，我有句话一直没敢跟你说。”','{我}，我有句话一直没敢跟你说。……这句好。你连眼睛都没眨。',{love:3}],
+        ['“猫在你箱子里。”','这句得慎用。你回头的同时大概会把箱子砸我脚上。',{self:1}],
+        ['你什么都别说。等我走三步，叫一声我的小名。','一，二，三。{小名}。……你看，连我自己都忘了是在试戏。',{skill:2,love:1}]
+      ]]
+    ]
+  },
+  {
+    who:'xu', title:'许家着装令', day:1,
+    rounds:[
+      ['我妈让我问问你，家里吃顿饭，怎么穿才能让来做客的人自在点？',[
+        ['先确认一下，她说的“家里”，有几张桌子？','平常一张。我姨要是把她那帮牌友算上，我就带你去厨房吃。',{self:2}],
+        ['只要长辈不穿得像要上台颁奖，我就自在。','我这就让她放下那串珍珠。她说她只是拿出来擦擦。',{love:1}],
+        ['你先说你穿什么，我照着你的规格来。','灰毛衣。你要是也穿灰的，我得当心我妈拿手机偷拍。',{love:2}]
+      ]],
+      ['她还在纠结要不要给客人备拖鞋。你上回站在我家门口看了半天，是在找什么？',[
+        ['找一双看着不像有人穿惯了的。怕占了谁的位置。','那双猫爪的就是按你的尺码挑的。往后认准它，哪儿也不用让。',{love:3}],
+        ['找鞋拔子。那天靴子卡住了，我得保持一下形象。','下次叫我。我蹲下来替你脱，挡着点，谁也看不见。',{love:2}],
+        ['我在判断你家地板有多滑，摔了要怎么假装没事。','第一反应应该是抓住我。摔倒的戏留给片场，好不好？',{skill:1}]
+      ]],
+      ['最后一个问题是我想问的。家里人太热情，你不方便开口，给我个什么信号？',[
+        ['我夸第三遍“这鱼真鲜”，你就带我去透口气。','记住了。前两遍你尽管好好吃，我负责数。',{love:2}],
+        ['我自己说想歇会儿。你帮我留块蛋糕就行。','好。你自己开口，我看着蛋糕。', {self:3}],
+        ['我喊你一声“许总”。','那我得随时待命。你一天能喊我二十多回。',{love:1,self:1}]
+      ]]
+    ]
+  },
+  {
+    who:'xu', title:'手机里存谁', day:2,
+    rounds:[
+      ['我刚发现，你手机里有四个许总。我要是打来，你认得出哪个是我吗？',[
+        ['认得。只有你头像是系统默认的灰色小人。','我换一张。相册里能见人的照片，好像只有你拍的那几张。',{love:1}],
+        ['认得。别人打电话前都会先问一句“方便吗”。','记下了。我以前以为你接起来说“不方便”也挺方便。',{self:2}],
+        ['认得。你开口之前会先清一下嗓子。','我怕刚开完会，跟你说话还是那副语气。你连这个都听出来了？',{love:3}]
+      ]],
+      ['我给你念念你上次的语音。“许总，文件看过了。许总，猫吐了。”你自己听着不觉得奇怪吗？',[
+        ['挺顺的。你不是连猫的事也管吗？','管。猫吐了先找我，文件的事你可以明早再找我。',{love:1}],
+        ['那我把工作和生活分开存。你还有第二个号码吗？','有。但想到以后你得翻两遍才能找到我，算了。',{self:1}],
+        ['你想听我叫名字就直说。{他}？','……嗯。刚才那条能不能也发个语音？',{love:3}]
+      ]],
+      ['挑个新备注吧。我保证不偷看。',[
+        ['就写“{他}”。你的名字就够特别了。','你慢慢改。我把手机放下，免得你以为我在等你发截图。',{love:2}],
+        ['“猫有事找他”。急的时候一搜就有。','好。你有事也找他，他都接。',{love:2}],
+        ['既然不偷看，那你就别问了呀。','对。是我没想周全。……能问问我排在那四个人里的第几位吗？',{self:3}]
+      ]]
+    ]
+  },
+  {
+    who:'xu', title:'探班守则', day:4,
+    rounds:[
+      ['{小名}，我想学一下探班的规矩。站哪儿看，才不会耽误人家工作？',[
+        ['先问场务。穿马甲拿对讲机的那位，他说了算。','明白。进组先认领导，这个我熟。',{trust:2}],
+        ['离收音老师远一点，你手机一震，桌上的杯子都跟着响。','我把手表的提醒也关掉。上回开会它提醒我，情绪波动过大。',{skill:1}],
+        ['找个我一抬头就能看见的角落。','那我得忍住别冲你笑。你一看见我笑就容易跟着笑。',{love:2}]
+      ]],
+      ['要是看见你在镜头前哭，导演喊了停，我什么时候能过去？',[
+        ['先等我自己缓一缓，别急着哄。','好。我去倒杯温水，等你来拿。',{self:2}],
+        ['等化妆师补完妆。她怕我哭起来，最怕有人问我怎么了。','记住了。不能问，不能递湿巾，更不能凭直觉帮忙擦。',{trust:2}],
+        ['等我把手伸出来。我要是想找人拉一把，就这样。','看清了。你的手伸多远，我就站多近。',{love:3}]
+      ]],
+      ['还有一件。我看完戏，觉得你演得特别好，能当面跟导演说吗？',[
+        ['能。请先举出三个具体例子。','她进门没脱鞋，坐下没靠椅背，走前把杯子洗了。她一直把自己当客人。够具体吗？',{skill:2,love:1}],
+        ['留着回去说给我听吧，片场我想自己争这句好。','行。我多记几条，等你问。',{self:3}],
+        ['你问他还有什么能改的。我想听你们各说一遍。','好。我只提问，不替你下结论。再带支笔，免得转述漏了。',{trust:2}]
+      ]]
+    ]
+  },
+  {
+    who:'xu', title:'第六排中间', day:5,
+    rounds:[
+      ['我看了影厅座位图。为什么你说第一次看《借住》，最好坐第六排中间？',[
+        ['刚好能看清表情，又不会一抬头就看见我两个鼻孔。','这个理由我替你保密。对外就说是最佳观影距离。',{self:1}],
+        ['那里听得见门外的脚步从左边走到右边。','我会仔细听。你讲这部戏的时候，说得最多的倒是别人的功劳。',{trust:2}],
+        ['那里一黑下来，我就能偷偷溜到旁边看你的反应。','那我得把旁边的位子也留好。万一看哭了，劳驾挡一下。',{love:2}]
+      ]],
+      ['假如散场后，有人认出我，问我跟女演员{我}是什么关系呢？',[
+        ['你就说是从我第一档综艺追过来的老观众。','实话。连你让人扮螃蟹那期的播出日期我都记得。',{love:2}],
+        ['先问我想不想一起回答，行吗？','行。我会等你过来。你要是摇头，我就只聊电影。',{self:3}],
+        ['“我坐第六排，她在大银幕上。”这句怎么样？','挺好。要是有人非问距离多远，我还能报个准确数字。',{skill:2}]
+      ]],
+      ['那等人都散了，我能先问你一个问题吗？你最想让观众记住什么？',[
+        ['想让他们记住片尾打出来的我的名字。','{我}。等灯亮了我再念一遍，让坐我旁边的人也听见。',{self:2}],
+        ['记住那个一直没拆箱子的女孩，回家给她留盏灯。','我知道了。玄关那盏灯，今晚我会留着。',{love:3}],
+        ['记住最后那声关门响。大家为了它试了好多遍。','我会坐到字幕放完。你回头得教我认一认，哪几位是弄出那声响的人。',{trust:2}]
+      ]]
+    ]
+  },
+  {
+    who:'zhao', title:'红毯救急包', day:1,
+    rounds:[
+      ['{我}，我在整理你那个出门救急包。你说说看，为什么里面有三把勺子，一支口红都没有？',[
+        ['满姐，拌沙拉、吃布丁、给你挖冰激凌，不能混。','给我的那把留下。另两把请它们回厨房上班。',{trust:2}],
+        ['口红在你外套右口袋。你怕我拿出来补妆又弄丢了。','……还真在。行，今天我给自己扣一分。',{self:2}],
+        ['勺背能当镜子，还能冰敷。我开直播给你示范？','先别开。先让我把你那张脸从勺子背面拍下来，够做半年表情包。',{skill:1}]
+      ]],
+      ['包里还塞得下一样东西。真到了镜头前，你最怕缺什么？',[
+        ['一双平底鞋。我穿细跟站久了，笑容就开始有攻击性。','我知道。你上次笑到第四十分钟，摄影老师让我劝劝你，有话好好说。',{trust:2}],
+        ['能吃的。空着肚子我会把提问听成菜名。','塞两包饼干。采访之前先吃，省得再跟主持人聊起他的麻辣烫。',{self:2}],
+        ['台词卡。临上场我想再过一遍容易读错的人名。','行，正面印名字，背面印照片。认人这事儿你可比我上心。',{skill:2}]
+      ]],
+      ['来，最后考你一句。有人突然把话筒递过来，问你包里藏着什么秘密武器？',[
+        ['“我经纪人。等一下，我问问她能不能出镜。”','不行！……等我先从右口袋里拿支口红。',{trust:3}],
+        ['“我给自己留了双能跑的鞋。”','这句好。有些场合你想走就走，我替你收尾。',{self:2}],
+        ['“三把勺子。想知道用途请等下期节目。”','收得漂亮。连下期的开场白都让你省了。',{skill:2}]
+      ]]
+    ]
+  },
+  {
+    who:'zhao', title:'通告上那行', day:3,
+    rounds:[
+      ['你看这版通告，最后一行写着“收工后另行安排”。我看这八个字，右眼皮就跳。你呢？',[
+        ['让他们补上谁在场、去哪儿、做什么。','好，我原话发过去。你这回比我还快半步。',{self:2}],
+        ['要是补戏，我先把那身衣服留在车上。','衣服先别还。你管好戏，我负责把人和地点问明白。',{trust:2}],
+        ['我想在那行下面回一句“视本人心情另行决定”。','别发别发，先让我笑完。咱们换个客气的说法，意思照旧。',{self:1,trust:1}]
+      ]],
+      ['碰上有人单独来约你，说大家都去了，偏偏你在群里一个通知也没见着。你怎么接？',[
+        ['“好呀，我在群里问问谁跟我拼车。”','行。这一问，大家到底是哪几位，群里立刻就知道了。',{self:2}],
+        ['“麻烦跟赵满确认，我的行程她最清楚。”','对。你把我名字报大声点，我就爱当这个扫兴的人。',{trust:2}],
+        ['“我今晚有安排。”就到这儿。','可以。再追着问是什么安排，你也用不着编个亲戚出来。',{self:3}]
+      ]],
+      ['还有，哪天你在外头不想多待，懒得解释，咱俩定个接你走的暗号。',[
+        ['“满姐，家里的猫会开门了。”','这句容易弄假成真。记下了，我一收到就来接你，顺路检查猫。',{trust:2}],
+        ['发你一张翻白眼的自拍。','你先收住。你光今天就给我发了三张，我得跑断腿。咱加个句号吧。',{trust:2}],
+        ['我就说“满姐，我想回家”。跟你说话不用演。','……行。你说想回家，我就去。别的等到家再说。',{trust:3}]
+      ]]
+    ]
+  },
+  {
+    who:'zhao', title:'刁钻三连问', day:5,
+    rounds:[
+      ['首映采访先陪我练三句。第一问，“听说有人一直在背后给你撑腰，能说说是谁吗？”',[
+        ['“靠背椅。片场那把坏了之后，我站了整整三天。”','有画面。笑完记得把话带回片场，别真给椅子做起广告。',{skill:2}],
+        ['“赵满。她就站在您背后，您要采访她吗？”','行啊，你一招手我就过去。咱俩轮着答，看谁先问累。',{trust:2}],
+        ['“我乐意聊拍戏。想问私事，咱们跳过这题。”','说完停住，别补一句“不好意思”。这句够了。',{self:3}]
+      ]],
+      ['第二问，“有人说你的角色换谁来演都行，你认同吗？”',[
+        ['“换个人演，门口那场戏应该挺不一样。”','对，就从那扇门往下讲。给我讲你进门前心里怎么想的。',{skill:2}],
+        ['“我信好演员很多。我也信自己演得好。”','保持这个眼神。对，别一说自己好就往地上看。',{self:3}],
+        ['“您看完觉得哪场戏最可以换人？我想听听。”','好家伙，这一下就能听出来他看没看过片。',{self:2}]
+      ]],
+      ['第三问，我自己想问的。哪天你能挑剧本、挑团队了，还用我吗？',[
+        ['用啊。你先说，你还想不想跟我一起干？','想。等你问这句话都等到我自己先开口了。',{trust:3}],
+        ['我要是能挑，你就有资格挑我。咱俩一年谈一次。','成。下次咱俩都带张清单，谁也别憋着。',{trust:2,self:1}],
+        ['赵满女士，现在采访你，愿意先跟我一起去吃碗粉吗？','愿意。这个采访到此结束，我要加两份牛肉。',{trust:2}]
+      ]]
+    ]
+  },
+  {
+    who:'shen', title:'门外那个人', day:2,
+    rounds:[
+      ['{我}，试镜那扇门，搭景的师傅忘了装猫眼。你觉得要是补上，戏会变吗？',[
+        ['会。我会先看看猫眼有没有暗一下，里面可能站着人。','对。那一点暗下去，你就知道有人在听。得把镜头往你脸上推近些。',{skill:3}],
+        ['她会躲到旁边。她不想让人看见自己还站在那儿。','那就得留一小段墙。我跟美术说说，门别搭在正中间。',{trust:2}],
+        ['我倒觉得她早就知道里面有人，用不着看。','有意思。那把钥匙，她是特意转给里面的人听的。',{skill:2}]
+      ]],
+      ['再给你添个麻烦。楼上有人提着菜下来了，你认得这位邻居。',[
+        ['我先问她，今天的西红柿新不新鲜。','接得真快。闲话说得越顺，等人走了，楼道就越静。',{skill:2}],
+        ['我把手机贴到耳边，假装妈妈正跟我说话。','好。别给手机亮屏，观众能从黑玻璃里看到你的眼睛。',{skill:2}],
+        ['我干脆跟她一起下楼，出了楼门再回来。','那就跟你下去一趟。场记估计要瞪我，明明说好只拍半层。',{trust:2}]
+      ]],
+      ['我得跟你交代一件事。那扇门背后真有个人，场务一直用肩膀顶着，怕门倒。',[
+        ['难怪我每转一次钥匙，都听见有人倒吸一口气！','他散场就问我，你是不是练过开锁。你俩隔着一块木板，倒是都入戏了。',{trust:2}],
+        ['能帮我问问他，我在门外那一阵像真的吗？','他原话是，“沈导，后面我都想给她开门了。”我觉得这就够真。',{skill:2}],
+        ['下回麻烦先把门固定好。我要是改主意推一下呢？','对，这事是我疏忽。等搭好了，先让你自己试开关。',{self:3}]
+      ]]
+    ]
+  },
+  {
+    who:'shen', title:'箱子里装谁', day:3,
+    rounds:[
+      ['道具组给《借住》找了两只行李箱。一只很旧，另一只新的，提手上还包着塑料膜。你想用哪只？',[
+        ['新的。她舍不得揭掉那层膜，磨破了也留着。','嗯。她在这家里待了那么久，还盼着东西拿出去跟刚来时一样。',{skill:2}],
+        ['旧的。轮子最好有一个不太灵，走起来总偏。','我喜欢。手上要一直较着劲，背影就有事可做了。',{skill:2}],
+        ['我想都拉一圈再挑。看哪只更像她会带出门的。','行。你挑的时候我开着机，兴许能捡着一条好镜头。',{trust:2}]
+      ]],
+      ['箱子里除了衣服，只能放一件从老家带来的东西。你替她挑。',[
+        ['一把没用的旧钥匙。她自己都说不清还留着干吗。','钥匙跟拉链撞一下，那声儿我想单独录。',{skill:2}],
+        ['她小时候得的一张奖状，缝在箱底。','这个可以只让你知道。镜头不用拍，开箱时你会下意识护着那一边。',{trust:2}],
+        ['一只很丑的猫玩偶。她愿意的话，我的可以借给她。','给我发张照片看看。先说好，猫要是抢戏，我可不替你喊停。',{self:1,trust:1}]
+      ]],
+      ['还有个问题，行李箱的密码谁知道？剧本上没写。',[
+        ['只有她知道。她得有一小块地方归自己。','那就留个她背过身拨密码的动作。小一点，刚好挡住别人看。',{self:2}],
+        ['妈妈也知道。还是她们上一个家的门牌号。','……这句我得记下。你等一下，我找支笔。',{skill:3}],
+        ['根本没上锁。谁会费心翻她的东西呢？','我一直以为她会锁。你这么一说，我倒想把两种都拍下来看看。',{trust:2}]
+      ]]
+    ]
+  },
+  {
+    who:'shen', title:'海风抢台词', day:4,
+    rounds:[
+      ['海边那句“我回来拿件东西”，风把后半句吃了。只听得见“我回来”。你听听，想怎么处理？',[
+        ['先留着。就当她突然发现自己其实想回来。','我听了五遍，舍不得删的也是这儿。她自己都让这句话吓了一跳。',{skill:2}],
+        ['补一条完整的。她怕人误会，后半句应该说得很急。','好。我给你留出那口气，别让剪辑把它掐了。',{skill:2}],
+        ['能把对面那个人的表情放给我看看吗？','能。她听到“回来”就抬头了。我刚刚一直在看你，差点漏掉她。',{trust:2}]
+      ]],
+      ['收音老师还捡到一声笑。你站在海风里，低着头，很短地笑了一下。那会儿想起什么了？',[
+        ['说实话？看见你的帽子在镜头外飞走了。','……场记追了二百米。早知道你笑得这么好，我就让他再扔一回。',{trust:2}],
+        ['想起她一路上练了多少遍，见了面还是没说利索。','嗯。你笑的是自己。那我把这一下放在她开口之后。',{skill:3}],
+        ['那阵风把头发吹进了嘴里。我想，我偏要把这句说完。','难怪你后面有个抿嘴的动作。挺好，有点跟自己较劲的意思。',{self:2}]
+      ]],
+      ['这段的最后十秒，你愿意陪我做个小试验吗？把声音关了，只留画面。你最先注意到哪儿？',[
+        ['她一直抓着衣角，手指到最后才松开。','好，镜头再多留两秒。让她把手松完，别急着切海浪。',{skill:2}],
+        ['对面那个人挪了半步，像是给她让路。','你又在看对手。下次围读坐我边上，咱俩对着记。',{trust:3}],
+        ['我第一次觉得，那个人看着不像我了。','这句你记住。往后再有人说你只会演自己，就把这十秒放给他看。',{self:3}]
+      ]]
+    ]
+  }
+]
+
+
+const DAYS=['','除夕','大年初一','正月初三','正月初八','四月廿六']
+const HEADS=['','见家长算加班吗','随时能走','谁替我开门','爱人还是房东','请你介绍我']
+const PLOT=['','今晚的两场戏','两份报价','片场的房卡','海边的坦白','《借住》首映']
+const TAGS=['','江湾公馆','旧城 · 面馆','海城影视基地','临海公寓','星港剧院']
+const ends=[
+['今夜没有通告','d3','你们都愿意公开，在首映礼上一起面对镜头。'],
+['两把钥匙','d1','亲口答应交往，独自付清押金，留下彼此的私人空间。'],
+['一碗面的时间','d0','答应交往，先把恋爱留在两个人之间。'],
+['她的名字','d2','靠作品拿到好成绩，给自己争一个女主角。'],
+['满月制片','c0','和赵满成立工作室，共同做一部电影。'],
+['明天睡到自然醒','c3','暂时不谈恋爱，也不急着签下一份长约。']
+]
+const whoName={family:'年夜饭小群',xu:'{他}',me:'{我}',zhao:'赵满',shen:'沈恪',mom:'许妈妈',staff:'制片人',report:'主持人',agent:'房东',crew:'场记'}
+const options=[
+['惯会撒娇','想要的东西，我会亲口说。','love'],
+['戏比天大','进摄影棚前，先把台词背熟。','skill'],
+['自带退路','任何时候，都要付得起房租。','self']
+]
+function episode(s){
+ const t=s.route,photo=s.photo,own=s.home==='own',r=s.rel
+ const mom=t!=='studio'
+ const cue=s.outfit==='ear'?'耳边那对小星星晃了一下。':s.outfit==='shirt'?'你把借来的西装外套折好。':'你把袖口卷到手肘。'
+ const invitation= t==='rush'?'17:00 棚内试镜，19:00 许家晚餐':t==='studio'?'19:00 棚内试镜，取消家宴席位':'18:30 许家晚餐，19:00 远程试镜'
+ const sign=s.replies?.['2-2'];const first=t==='rush'?'early':t==='studio'?'studio':'dine'
+ const shot=t==='dinner'?'home':'b1'
+ const seen=s.proof==='photo'
+ const role=s.skill>=36?'特约女二':'新人演员'
+ const work=s.job==='show'?'你选了综艺的七天常驻，飞行箱里多放了个颈枕。':s.job==='joint'?'合作特辑已经开始录制。你让收音师等一等，再说一遍自己的名字。':'你放弃了综艺档期，把接下来两个白天都留给排练。'
+ const who=s.rel==='yes'?'男朋友':s.rel==='wait'?'还在追我的人':'朋友'
+ const story={
+ wake:[[
+ ['a0','','你和{他}同居三个月了。昨天，他给你的猫买了一份保险。'],
+ ['a0','me','受益人那栏填的是我。他倒好，给自己填了个“父亲”。'],
+ ['a1','','你叫{我}，二十四岁。最近一次上热搜，是你在综艺里把一个揩油的男嘉宾骗去演了两小时螃蟹。'],
+ ['hotel','','那晚酒会，男嘉宾扬言要封杀你。{他}替你挡了酒，问你愿不愿意跟他回家。'],
+ ['a0','','他只说了五个字。“以后我养你。”你连夜搜了三篇金丝雀的职业守则。'],
+ ['a1','xu','{小名}，我妈问你，鱼和虾喜欢吃哪样？'],
+ ['a2','','桌上有杯温水，旁边压着张请柬。除夕家宴，七点。你的名字后面，称谓那格空着。'],
+ ['a1','me',s.trait===1?'今晚算商务活动吗？礼服品牌得先报备。':s.trait===2?'去见你爸妈这趟，按加班算吗？':'许总，过年见家长，能给三倍加班费吗？'],
+ ['a2','','切面包的刀停住了。你等他笑，他也在等你笑。'],
+ ['a1','xu','你一直以为……我按月给你发工资？'],
+ ['a2','','你正要解释，经纪人赵满的名字在屏幕上亮了起来。']
+ ],[['接起电话','call'],['把手机调静音，先听他说','quiet',{love:3}]]],
+ quiet:[[['a1','xu','我想请你和我一起回家。你想来就来，不用演给谁看。'],['a0','','赵满连发四条语音。最后一条只有三秒，里头有人喊你的名字。']], 'msg'],
+ call:[[['a2','zhao','《借住》的女二号，沈恪看了你那段螃蟹，说想见你。今晚七点，过时不候。'],['a0','me','满姐，他挑演员还得看会不会横着走啊？'],['a2','zhao','他说全场都跟着笑的时候，只有你回头看了那个被占便宜的姑娘。']], 'msg'],
+ msg:[[['a2','zhao','棚里七点。实在走不开，我能替你争一次视频试镜。还有个五点的空，来不及做妆造。'],['a3','','{他}给家里拨了个电话。“妈，先别炒虾。她还有件要紧事。”'],['a0','','两个邀请躺在一起。电影《借住》，除夕十九点。许家年夜饭，除夕十九点。']],[
+ ['去家宴，借一间安静的房间试镜','plan',{route:'dinner',love:4}],
+ ['去摄影棚，请他替我退掉席位','plan',{route:'studio',skill:4}],
+ ['改到五点，素面试完再赶家宴','plan',{route:'rush',self:3,trust:2}]
+ ]],
+ plan:[[['a1','xu',t==='dinner'?'我给你找个房间。要是有人打扰你，你就大声叫我。':t==='studio'?'好。那我接你下班。鱼和虾，我都给你留。':'五点，我送你。你不用换衣服，我让家里也都穿便装。'],['a2','zhao','记进你的日历了。试镜那场戏就一句提示，回家，发现锁换了。'],['a0','me','我小时候跟着妈妈搬过六次家。那种钥匙拧不动的声音，我记得。']], 'hub1'],
+ early:[[['b2','shen','我知道你一会儿还要赶场。不用急，等你找到感觉，镜头才开。'],['b1','','没来得及化妆。镜头里，你鼻尖还有点红。你忽然觉得，刚放学回家的姑娘，就该是这样。']], 'test'],
+ studio:[[['studio','','棚门外有人在分饺子。你对着保温桶哈气，手上还捏着那把道具钥匙。'],['b2','shen','灯已经调好了。镜头里只有这一扇门。你愿意等多久，我们就拍多久。']], 'test'],
+ dine:[[['b0','mom','别喊许夫人，喊阿姨就成。快坐，我们家这位从下午开始，每隔十分钟开一次门。'],['b0','',t==='rush'?'一桌人果然都穿着便装。许爸爸的运动外套上甚至别着马拉松号码布。':'你换上门口唯一一双毛茸茸的猫爪拖鞋。许妈妈笑，说儿子选了三天。'],...(sign===undefined?[]:[['b0','',['你刚夸第三遍“这鱼真鲜”，他就从桌下递来大衣。你没想到他真的一直在数。','你说想歇一会儿。等你回来，桌上那块蛋糕被一双筷子圈了起来，旁边放着写了你名字的纸条。','你轻轻叫了一声“许总”。他立刻放下筷子，提议带你去院子看雪。'][sign]]]),['b0','','全家要拍照。你习惯性站到最边上，身后伸来一只手，把你轻轻往中间牵。']],[
+ ['站到他旁边，留一张合照','taken',{photo:'both',love:4}],
+ ['我来按快门，镜头里只留他们','taken',{photo:'family',self:3}],
+ ['挽住许妈妈，和她单拍一张','taken',{photo:'mom',trust:3}]
+ ]],
+ taken:[[['b0','',photo==='both'?'闪光灯一亮，他低头去捡镜头盖。成片里你在笑，他只露出来一只牵着你的手。':photo==='mom'?'许妈妈比了个剪刀手。她悄悄点开手机，把照片置顶。“这张可不归我儿子。”':'你让他们一起喊“虾”。{他}正看着镜头外的你，嘴还没来得及张开。'],['b0','mom',t==='dinner'?'听说要试镜？靠窗那间让给你，我去把抽油烟机关掉。':'一会儿走的时候，替我带点鱼给那只猫。']], t==='dinner'?'remote':'car'],
+ remote:[[['home','','手机架在两本菜谱上。背景里有人在报春晚节目单，门外渐渐没了声音。'],['b2','shen','看得清。就用你身后的这扇门，找把钥匙。']], 'test'],
+ test:[[ [shot,'',cue+'你站到门前。钥匙探进锁眼，推到一半，卡住了。'],[shot,'','妈妈改嫁那年，进新家的第一晚，她把箱子推回床下。她说，先别拆，万一住不惯呢。'],[shot,'shen','现在，你要做什么？'] ],[
+ ['再拧一次，给妈妈拨电话又挂断','cut',{take:'seven',skill:6}],
+ ['看门牌，装作自己走错了楼层','cut',{take:'stairs',self:5,trust:2}],
+ ['借个手机，给自己点一份热饭','cut',{take:'rice',skill:3,trust:5}]
+ ]],
+ cut:[[['b2','',s.take==='seven'?(t==='dinner'?'你的手指悬在通话键上。屏幕那头静了七秒。沈恪问，刚才录下来了吧？':'七秒。你手指放在通话键上，停了七秒。沈恪说停，摄影师却没动。'):s.take==='stairs'?(t==='dinner'?'你走出镜头，隔着门说：“她应该会躲到楼梯上，蹲半层，就半层。”沈恪低头记了一笔。':'你转身下楼。走了半层，慢慢蹲下。那段楼梯原本不在剧本里。'):'“放门口就行，我在家。”你说完这句，才发现和自己刚出道那年打发晚饭的语气一模一样。'],['b2','shen',s.rehearse?'刚才你把钥匙往里推了两次。排练的时候，就想好这个小动作了？':'这条我想留下。可以吗？'],['b2','me','留吧。说好了，要是用，片尾得写我的名字。']], t==='rush'?'dine':'car'],
+ car:[[['b3','',mom?'回程下起了雪。你翻开手机相册，那一桌的热闹，突然变得很小。':'家宴已经散了。车里有两只保温盒，一只写着鱼，一只写着虾。'],['b3','xu','我妈让我问一句，明年，还给你留位置吗？']],[
+ ['“先把请柬上空着的那格填了。”','eve',{love:5,card:'ask'}],
+ ['“明年我也许有自己的家了。”','eve',{self:5,card:'own'}],
+ ['递给他一只耳机，一起听雪落下来','eve',{love:2,card:'ear'}]
+ ]],
+ eve:[[['d0','xu',s.card==='ask'?'我写过三遍。写女朋友，怕你说我自作主张。写朋友，又有点不甘心。':s.card==='own'?'房子不难找。难的是，你搬走那天，还让不让我来帮忙。':'{小名}，你有没有发现，你每回叫我许总，都是有事要躲。'],['d0','','零点的第一簇烟花落下来的时候，你收到了导演发来的一张图。演员表上，第二行，清清楚楚写着你的名字。']], 'hub2'],
+ offers:[[['c0','zhao','来，趁面没坨，聊点钱。电影预付款四千八已经到了。综艺那边愿意给你七千二，就是得挤掉排练。'],['c0','me','上回我在棚里睡了三天，你拿腮红替我画的气色。'],['c0','zhao','所以我还谈了个联动特辑。片酬四千，但要用你除夕的试镜片段。你自己定。']],[
+ ['专心拍电影，留住独家片段','offerDone',{job:'film',skill:8,self:4}],
+ ['接七天综艺，片酬到账 ¥7,200','offerDone',{job:'show',cash:7200,why:'常驻综艺预付',trust:3,skill:-2}],
+ ['授权联动特辑，到账 ¥4,000','offerDone',{job:'joint',cash:4000,why:'特辑授权费',trust:6}]
+ ]],
+ offerDone:[[['c0','',work],['c0','zhao','我再多嘴一句。你问的那间房子，房东肯留到初八。押一付一，一共一万二千六。'],['flat','','房东发来一段视频。窗台是朝南的，刚好够一只猫翻个身。']], 'hub3']
+ }
+ return story[s.node]||lateStory(s)
+}
+
+function lateStory(s){
+ const own=s.home==='own',room=own||s.home==='shared',yes=s.rel==='yes',five=s.job==='joint',seen=s.proof==='photo'
+ const trust=s.trust>=30,award=s.skill>=35,hard=s.self>=30,close=s.love>=32
+ const fit=s.outfit==='ear'?'你摸了摸耳垂上的星星，站定。':s.outfit==='shirt'?'你掸去西装肩上一片花瓣。':'你把袖口捋齐。'
+ const ask=s.photo==='both'?'有人放大了除夕合照里牵着你的那只手。':s.photo==='mom'?'你把许妈妈发来的合照收进了私人相册。':s.photo==='family'?'那张你亲手拍的全家福，至今还在手机里。':'你翻了半天，发现连一张家宴合照都没有。'
+ const intro=own?'一把交给房东备用，剩下的两把，你拿回了家。':s.home==='shared'?'赵满在两把钥匙上贴好名字。“冰箱一人一半，猫归我抱。”':'你重新输了一遍公馆的门锁密码。这回，你和他各设了三位。'
+ const echo=(key,im,lines)=>s.replies?.[key]===undefined?[]:[[im,'',lines[s.replies[key]]]];const S={
+ crew:[[['c1','shen',s.take==='stairs'?'我跟美术组商量过，楼梯搭好了。就拍你蹲下去的那半层。':s.take==='rice'?'外卖订好了。等会儿你推开门，里面的人正好在摆筷子。':'我给那七秒留了一段空白。别急着掉眼泪，等电话自己断。'],['studio','',s.job==='show'?'你刚赶完第二趟早班机，眼下压了三层遮瑕。':s.job==='joint'?'特辑组在拍花絮。你朝镜头挥手，给赵满留了个位置。':'你和沈恪排了两天戏。今天终于要开机了。'],['hotel','','收工后，制片人把房卡推到你手边。走廊尽头，{他}正拎着一袋热栗子等你。'],['hotel','staff','晚上来对词。就你一个人，明白吗？'],['hotel','me','我只在公开的地方谈工作。']],[
+ ['联系赵满，留下交涉记录','proof',{proof:'agent',trust:5,self:3}],
+ ['在剧组群里约所有人到大堂围读','proof',{proof:'group',skill:3,trust:4}],
+ ['请他陪我去前台，当面退回房卡','proof',{proof:'photo',love:5,self:3}]
+ ]],
+ proof:[[...(s.proof==='agent'?echo('7-2','hotel',['你按约定发去一句“满姐，家里的猫会开门了。”赵满秒回，别挂电话，我到电梯了。','你对着镜头翻了个白眼，发完自拍，没忘记补上约好的那个句号。三分钟后，赵满走进大堂。','“满姐，我想回家。”你刚说完那五个字，她的声音就从电话里传来。“好。我来接你。”']):[]),['hotel','',seen?'{他}把热栗子塞给你，陪你走向前台。你坚持让酒店登记退卡时间。他一直没插话。门外有闪光灯亮了一瞬。':s.proof==='group'?'群里第一个回话的是场记。十分钟后，大堂坐了二十几个人。制片人拿回房卡，匆匆走了。':'赵满把谈话记录交给出品方。你们一起坐在酒店大堂，等到对方回信，确认更换对接人。'],['b3','xu','刚才站在那儿，我做了三套收购这家公司的方案。'],['b3','me','最便宜的是哪套？'],['b3','xu','听你的。给你剥栗子。'],['night','','回去路上，房东又问了一次。初八晚上九点交钥匙，你还要不要？']], 'hub4'],
+ move:[[['sea','','下戏时海风很大。沈恪说，今天只补一个镜头。一个总在借住的女孩子，第一次走进自己的房间。'],...echo('10-1','c1',['道具师拉开行李箱。旧钥匙撞上拉链，叮的一声。沈恪冲你点头，他把这条声音留下来了。','手碰到行李箱的那一刻，你下意识地护住了箱底。那里缝着一张只有你和沈恪知道的奖状。','你借给道具组的猫玩偶被塞在衣服最上面。镜头还没开，场记已经忍不住摸了它两次。']),['c1','shen','你觉得她会先做什么？']],[
+ ['拆掉纸箱，把衣服一件一件挂好','rent',{last:'clothes',skill:6}],
+ ['给妈妈打电话，说这回我住得惯','rent',{last:'mum',self:6}],
+ ['先把猫放出来，让它挑一扇窗','rent',{last:'cat',love:4,skill:2}]
+ ]],
+ rent:[[['c1','',s.last==='clothes'?'最后一只衣架贴着柜壁，轻轻晃。沈恪一直没喊停。':s.last==='mum'?'那头沉默了很久。“那就好。”通话记录里，真的是妈妈的号码。':'猫往阳台一蹦，你没忍住，笑出了声。那一声笑，后来被剪进了预告。'],['flat','agent','到点了，独租押一付一共 ¥12,600。你和赵小姐合租也行，每人一半。'],['flat','',`你打开“随时能走”。可用 ${money(s.cash)}。今晚的转账，会从你自己的账户扣掉。`]],[
+ ['自己签约，转出 ¥12,600','keys',{home:'own',cash:-12600,why:'南窗公寓 · 独租押金及首月',self:6},s.cash<12600?'还差 '+money(12600-s.cash):''],
+ ['和赵满合租，转出 ¥6,300','keys',{home:'shared',cash:-6300,why:'南窗公寓 · 合租押金及首月',trust:5},s.cash<6300?'还差 '+money(6300-s.cash):''],
+ ['继续住公馆，和他重新约定边界','keys',{home:'stay',self:2}]
+ ]],
+ keys:[[[room?'c3':'home','',intro],['balcony','','{他}站在阳台上，手里捏着除夕那封请柬。那一格，到现在还空着。'],['d0','xu','你还记得酒会那天吗？我说以后我养你，你问我，多久结一次。'],['d0','me','你说能不能长一点。我以为，你嫌月结麻烦。'],['d0','xu','我当时在想，月月都结一次婚，你会不会嫌烦。'],['d0','',close?'他耳朵红透了。你认得这个表情，猫第一次肯睡在他膝盖上，他也是这样一动不敢动。':'你们一起安静了好一阵子。楼下有人在放最后几支烟花。'],...echo('1-2','d0',['“{我}，我有句话一直没敢跟你说。”那天在手机里排过的台词，被他搬到了现实。','“猫在你箱子里。”你猛地回头，猫好端端地趴在沙发上。他笑了。“原来真能让你回头。”','你往前走了一步，两步，三步。背后响起你的名字。“{小名}。”那场车站的戏，你们都还记得。']),['d0','xu','{小名}，从今天起，我们能不能正式谈一次恋爱？']],[
+ ['“可以。从约会开始，工作各管各的。”','answer',{rel:'yes',love:6}],
+ ['“你可以追我。我还要想一想。”','answer',{rel:'wait',self:4}],
+ ['“谢谢你。但我只想和你做朋友。”','answer',{rel:'no',self:5}]
+ ]],
+ answer:[[[yes&&own?'d1':yes?'d0':'balcony','xu',yes?(own?'那我明天能来帮女朋友搬家吗？我自备纸箱。':'明早八点，我来约你吃早餐。这回，真不算加班。'):s.rel==='wait'?'那我从发第一条邀请开始。你可以拒绝，我自己负责难过。':'好。谢谢你肯告诉我。之前答应你的事，照旧。'],[room?'c3':'bed','',room?'新房的暖气有点响，猫睡得倒很快。你把钥匙放进床头那只浅碟里。':yes?'你抱着猫回了自己的房间。明早约会，今晚得好好睡。':'你把书房改成自己的房间，和他约好，进门先敲门。']], 'hub5'],
+ premiere:[[['theatre','','春天。《借住》首映。银幕上的女孩握紧了那把打不开门的钥匙。'],['b2','',s.last==='clothes'?'衣架轻轻撞上柜子。身后有人低声说，这下总算到家了。':s.last==='mum'?'银幕里那声“妈”很轻。你低头看手机，妈妈刚发来一句，后排，别回头。':'猫跳上窗台的时候，满场都笑了。你忽然想起第一次读这个剧本的时候。'],...echo('5-2','theatre',['灯亮了。第六排中间，有人很轻地念了一遍你的名字。','电影结束，手机上多了一张照片。玄关的灯已经替你开好了。','字幕滚到拟音师那一栏，有人给你发消息。“那声关门响，是他们做的吧？”']),...echo('6-1','theatre',['主持人走过来的时候，赵满刚好把你的高跟鞋换成了平底鞋。你这才敢放心地笑。','赵满替你拂掉嘴角的饼干屑。“吃饱了？待会儿可不许跟人聊麻辣烫。”','赵满递来一叠卡片。正面是名字，背面是照片。你在上场前又认了一遍人。']),['c2','report',seen?'有人拍到你和梵川集团总裁在酒店并肩。听说角色是他替你拿的？':'听说这部戏有贵人替你打了招呼。你愿意说说，你是怎么进组的吗？'],['c2','',fit+(s.used.includes(8)?'这个问题，赵满陪你练过。':'')+(s.archive?'你让赵满把提前备份的试镜原片送到导播台。':'赵满在第一排，手里拿着手机，等你点头。')]],[
+ [seen?'拿出前台退卡登记，说清当天的事':s.proof==='group'?'请场记出示那晚的全组围读通知':'请赵满出示出品方盖章的回函','press',{reply:'proof',self:5}],
+ [five?'播放已授权的试镜特辑':'请导播放出我的试镜原片','press',{reply:'film',skill:5},five||s.archive||s.take==='seven'?'':'开场前去片场备份原片'],
+ ['“你们可以先听听，谁选中了我。”','press',{reply:'director',trust:4}]
+ ]],
+ press:[[['c2','',s.reply==='proof'?(seen?'两张时间戳前后只差一分钟。你把前台回执放大，原来照片里他站在你身边，是在等你退卡。':s.proof==='group'?'场记把全组通告投上屏幕。大堂里挤着二十多个人，当晚根本没有什么私人会面。':'回函隐去了当事人隐私。选角日期比那晚早了好几天。主持人收起了下一张提词卡。'):s.reply==='film'?'画面停在你收回钥匙的那一秒。第一排有个女孩子举手：“我也在家门口站过那么久。”':'沈恪递给你一张试镜记录。第一个在你名字后面打勾的，是那个总替大家找钥匙的道具师。'],['theatre','',yes?((s.photo==='both'&&s.share)?'手机里，那张只有一只手的合照，已经得到家人同意，可以公开。':'散场后，镜头都对准了等在门边的他。'):((s.photo==='both')?'除夕照片里那只牵你的手，你决定留在相册里。':'散场后，{他}站在远处冲你招手，没打扰你谢幕。')],['c2','report',yes?'最后一个问题，门外这位，您打算怎么介绍？':'接下来，有什么想为自己做的事？']],yes?[
+ ['牵起他的手，公开介绍男朋友','epilogue',{final:0}],
+ [own?'只告诉他，今晚可以来拿第二把钥匙':'关掉话筒，请他等我收工一起吃面','epilogue',{final:own?1:2}],
+ ...((s.photo==='both'&&s.share)?[['发布牵手照，配文“他补上了称谓”','epilogue',{final:0,posted:true}]]:[])
+ ]:[
+ ['带上试镜带，去争取下一部女主角','epilogue',{final:3},award?'':'演技 35 · 可到片场排练'],
+ ['和赵满签下第一份合伙人协议','epilogue',{final:4},trust&&hard?'':'默契与底气均需达到 30'],
+ ['给自己放个假，暂时不签长约','epilogue',{final:5}]
+ ]],
+ }
+ if(s.node==='epilogue'){
+ const [title,pic]=ends[s.final]
+ const pair=[
+ [s.posted?'那张只有一只手的照片发出去不到一分钟，许妈妈追着发来九张高清原片。':s.photo==='both'?'你伸出手。这回，在所有镜头面前，他没有再弯腰去捡镜头盖。':'他站到你身边，等你先伸出手，才把十指扣紧。','“大家好，我是{我}的男朋友。她明天休息，今晚就不加班了。”他照着手机把练习了三天的话一气念完。'],
+ ['你给了他一把备用钥匙。他却总是先敲门。','春天的一个晚上，你隔门问他，既然带了钥匙，为什么还要敲。他说：“我想听你说，进来。”'],
+ ['你们从侧门溜出去。两碗面，一碟醋，猫在视频里抗议晚饭迟了。','“现在可以叫我名字了吗？”你认真想了想。“好，{他}，麻烦把那双筷子给我。”他笑得差点打翻醋瓶。'],
+ ['三个月后，《借住》替你拿下新人奖。新剧本送来的时候，你习惯性地翻到第二页。','沈恪把封面翻回来，手指点在第一行。“下回，先从这儿找。”'],
+ ['赵满指着碗里两颗溏心蛋，忽然有了主意。满月制片，第一笔开支是两碗加了双份牛肉的面。','下一个剧本的主角，是一个开着搬家车、替陌生人找家的人。第一场戏，你来演。'],
+ [room?'你把手机调成静音，躺到朝南的窗台边。猫不高兴，伸爪推了你两次。':'你把最后一箱东西搬进重新布置的房间。猫先你一步，宣布那张新沙发归它。','没有闹钟，没有候场短信。十一点半，醒来的第一件事，是给自己煎一只溏心蛋。']
+ ][s.final]
+ return [[[pic,'',pair[0]],[pic,'',pair[1]],[room?'c3':'home','',s.rel==='wait'?'晚上收到{他}发来的消息。“这周有空吗？我想正式约你看一场电影。”你把手机放到枕边，打算明早再回。':s.rel==='no'?'过了些日子，你收到一条普通朋友的祝贺。你回了一张猫的照片。':`你在日历上写下第一百次约会。地点，${own?'你家的厨房':s.home==='shared'?'赵满楼下的面馆':'那张摆着温水和面包的餐桌'}。`]],'end']
+ }
+ return S[s.node]
+}
+
+
+
+const statText={skill:'演技',self:'底气',love:'心动',trust:'默契'},outfits={knit:'象牙白毛衣',ear:'星形耳钉',shirt:'借来的西装'}
+function actions(s){
+ const a=s.day,t=s.route
+ const row=[
+ ['练一场戏','studio','回到片场',1,{skill:4,rehearse:true},['把钥匙往锁里推了两次。第二次，你不再低头看自己的手。','你让赵满在门后拧锁。那一声轻响，刚好够你把眼泪忍回去。','你提议把门框往左移一寸。沈恪蹲下去看了看取景器。“你来导下一条。”','你把戏里最后一件毛衣叠好又拆开。你终于想好她要怎么走进屋了。','主持人会问什么？你对着熄灯的剧场完整说了一遍。最后一句，你决定留给现场。'][a-1]],
+ ['攒搬家钱','a0','卧室理账',1,{cash:1200,self:4,why:'旧会员退费'},'你取消了三个自动续费，把退回的 ¥1,200 存进了“随时能走”。这回，钱在自己手里。',s.done.includes('refund')?'已退款':'','refund'],
+ ['和赵满碰头','c0','去面馆',1,{trust:4,self:2},['赵满在你的便签本上画了两条路线，最后补一句，实在跑不动就给她打电话。','她把那套朝南的房子收藏了。“我也想搬，差一个合租室友。”','你俩把剧组的紧急联系人都记了一遍。最后一栏，她把自己的名字写了两次。','她偷偷夹走你的煎蛋。你伸筷子去抢，恍惚间又回到刚出道那年。','你们拿纸巾给未来的工作室起名。面端上来，挑中了一个，满月。'][a-1]],
+ ['约他散步','park','滨江街角',1,{love:5,self:1},['你把手塞进他的大衣口袋，摸出一根猫条。他看了一眼，很认真地说，那个你吃不了。','路过一家搬家公司，他拍下了电话。你问他有东西要搬吗，他说，先替你存着。','他把耳机分给你一只。里面的人正在讲并购，你们却牵着手走过了整条江。','海风把话吹散了。你贴着他耳朵问，他刚才是不是叫了你的小名。他脸红了。',s.rel==='yes'?'他说等首映结束要请你吃宵夜。你把桌订了，两人份。':'你们聊起那只猫的保险单。他把紧急联系人改成了你，投保人留着自己。'][a-1]],
+ ['给猫拍条短片','bed','品牌小通告',2,{cash:2600,why:'宠物短片片酬',self:2},'猫把样品推下桌，盯着你，慢吞吞地打了个哈欠。品牌方要的就是这个镜头。片酬 ¥2,600 已到账。',s.done.includes('catad')?'品牌已结算':'','catad'],
+ ['去看南窗公寓','flat','联系房东',1,{self:4,visited:true},'你在地板上画出猫窝和书桌的位置。房东说，初八交房，押一付一共 ¥12,600。赵满说她也能来合租一半。',s.visited?'看过房了':'','visit'],
+ ['备份试镜原片','b2','找沈恪',1,{archive:true,trust:3},'沈恪把原片和时间戳一起交给你。“万一有人问你为什么被选中，就把这个给他看。”',s.archive?'已保存':'','copy'],
+ ['去花店挑一束花','street','街角花房',1,{love:4,cash:-260,why:'白郁金香'},'他低头看你递来的花，像收到一份写满生词的文件。半晌，才拿出手机拍了一张，设成壁纸。',s.cash<260?'余额不足':''],
+ ['给自己留半小时','cafe','窗边咖啡馆',1,{self:4},['今天，咖啡和窗边的位子都是自己挑的。你把手机扣过来，享受一会儿清净。','窗外有人牵着小狗回家。你在纸上画了一扇朝南的窗。','你把自己能接受的工作条件写进手机。第一条，所有对戏都在公开场合。','你把想对他说的话写在收据背面。写到最后，挑出一句最真心的。','你终于给当年的自己回了封信。她想知道的只有一件事，后来有没有地方住。你写，有。'][a-1]],
+ ['星光耳钉','street','买下并佩戴',0,{outfit:'ear',jewel:true,self:2,cash:-680,why:'星光耳钉'},'你对着橱窗转了转头。耳边两颗星星跟着动了。这是你花自己的钱，买给自己的第一份新年礼物。',s.jewel?'已经拥有':s.cash<680?'余额不足':'','jewel'],
+ ['去录试音带','studio','配音棚',2,{cash:1800,why:'广告配音',skill:3},'录音师让你试试刚睡醒的声音。你把猫叫早那段录了下来，一遍就过。广告费 ¥1,800 已到账。',s.done.includes('voice')?'已交带':'','voice']
+ ]
+ return row.map(([title,img,loc,cost,delta,txt,lock,id],i)=>({title,img,loc,cost,delta,txt,id:id||a+'-'+i,lock:lock||((i===5&&(a>4||a<2))?'初一至初八开放':i===6&&a===1?'试镜后开放':s.done.includes(id||a+'-'+i)?'已完成':s.ap<cost?'行动不足':'')}))
+}
+function schedule(s){
+ const t=s.route
+ return [
+ [], t==='rush'?[['17:00','电影《借住》现场试镜 · 免妆造'],['19:00','许家老宅 · 除夕晚宴']]:t==='dinner'?[['18:30','许家老宅 · 提早入席'],['19:00','《借住》视频试镜 · 借用空房间']]:[['19:00','《借住》摄影棚试镜'],['21:00','他答应来接我']],
+ [['12:00','与赵满核对两份报价'],['15:30','确认新年工作档期']],
+ [['14:00','《借住》开机围读'],['20:00','酒店 · 剧组收工']],
+ [['16:00','海边片场 · 最后一场戏'],['21:00','南窗公寓 · 租约到期前答复']],
+ [['18:00','春季首映礼 · 主创见面'],['20:30','记者提问与散场采访']]
+ ][s.day]
+}
+function arrive(day){
+ S.node='hub';S.day=day;S.ap=(day===3&&S.job==='show')?2:3;S.place='home';S.max=S.ap
+ if(day===1){if(S.route!=='studio'){noteMsg('family','许妈妈　{小名}，今年家宴留了个小群。虾蒸好了我在群里喊一声。');noteMsg('family',S.route==='rush'?'许爸爸　听说穿得越随意越好，我这就去换运动服。':'许爸爸　等会儿我去找两本厚菜谱，给你架手机用。')}
+ noteMsg('zhao',schedule(S)[S.route==='dinner'?1:0].join(' ')+'。钥匙那段戏，别忘了练。')
+ noteMsg('xu',S.route==='studio'?'我替你请过假了，收工来接你。':S.route==='rush'?'全家收到通知，谁都不许穿正装。':'留了靠窗的房间给你。今晚大家都想见你。')
+ }
+ if(day===2){if(S.photo)noteMsg('family',S.photo==='both'?'许妈妈　昨晚那张照片传到相册啦。我儿子只露了一只手，你看看喜欢吗？':S.photo==='mom'?'许妈妈　咱们俩那张我存了，谁来要我都不给。':'许爸爸　照片收到了。明年我来按快门，让你也入镜。')
+ change({cash:4800,why:'《借住》预付片酬'})
+ noteMsg('shen','演员表第二行，你的名字。拍摄合同发给赵满了。')
+ noteMsg('zhao','预付款到账没？今天面馆见，商量综艺档期。还有，南窗那套房子，押一付一。')
+ noteMsg('xu',S.photo==='both'?'照片上我只露了只手。挺好，你笑起来好看。':S.route==='studio'?'我妈问你鱼和虾更喜欢哪样，我说两盒都空了。':'我妈问，明年能不能让你帮我们拍照片？')
+ }
+ if(day===3){
+ noteMsg('zhao',S.job==='show'?'综艺撞期，今天少一个自由时段。机场见。':S.job==='joint'?'特辑的片段签过授权了，首映也能用。':'机票发你了，给你留足了时间排练。')
+ noteMsg('xu','顺路来探班。栗子要热的还是刚出锅的？')
+ }
+ if(day===4){
+ noteMsg('zhao','今晚交房。自己住一万二千六，跟我合租六千三。你选哪边我都支持。')
+ noteMsg('shen','就差最后一个镜头。她进家门第一件事会做什么？')
+ noteMsg('xu','还记得我们第一次见面吗？我有件事想重新说一次。')
+ }
+ if(day===5){
+ noteMsg('shen','首映礼有放原片的环节。需要的话找我备份，开场前都来得及。')
+ noteMsg('zhao','媒体在问那晚的事。记录都在你手机里，想说多少你定。')
+ noteMsg('xu',S.rel==='yes'?'今晚谁来介绍我？我怕我开口，直接就说了男朋友。':S.rel==='wait'?'票买好了。我会等到字幕走完。':'祝你首映顺利。票买过了，朋友应该捧场。')
+ }
+}
+function noteMsg(who,txt,me=false){
+ ;(S.messages[who]??=[]).push({day:S.day,txt,me})
+ if(!me)S.unread[who]=true
+}
+const todayPic=()=>[null,'home','cafe','studio','sea','theatre'][S.day]
+function nextEvent(){
+ return [null,S.route==='rush'?'early':S.route==='dinner'?'dine':'studio','offers','crew','move','premiere'][S.day]
+}
+function bookItems(){
+ return [
+ ['a2','许家家宴请柬',S.route==='studio'?'席位已取消，等你收工。':'年夜饭 · 称谓栏'+(S.rel==='yes'?'终于可以填上“女朋友”。':'还空着。')],
+ ...(S.photo?[['b0',S.photo==='both'?'那张牵手照':S.photo==='mom'?'和许妈妈的合照':'我拍的全家福',S.photo==='both'?(S.share?'许家人已同意你在首映时发出。':'只保存在家人手机里。'):'私人留念，未获得公开许可。']]:[]),
+ ...(S.take?[['b1','门前的试镜',S.take==='seven'?'七秒长镜头，导演留了原片。':S.take==='rice'?'门口放着就行，我在家。':'那半层楼梯，写进了剧本。']]:[]),
+ ...(S.archive?[['b2','原片备份','带时间戳，可以在首映礼上播放。']]:[]),
+ ...(S.proof?[['hotel',S.proof==='photo'?'前台退卡回执':S.proof==='agent'?'出品方回函':'剧组围读记录','保留至首映，可用于回应质疑。']]:[]),
+ ...(S.home?[[(S.home==='stay'?'home':'c3'),S.home==='own'?'自己的钥匙':S.home==='shared'?'合租的钥匙':'公馆门锁密码',S.home==='own'?'有一把备用钥匙，由你决定交给谁。':S.home==='shared'?'你和赵满的名字贴在上面。':'两个人一起定的密码。']]:[])
+ ]
+}
+function row(a,i,ic,title,sub='',lock=''){
+ return btn(a,`<i>${ic}</i><span><strong>${fmt(title)}</strong>${sub?`<small>${fmt(sub)}</small>`:''}</span>${lock?`<em>${h(lock)}</em>`:icon('next',16)}`,'row',i,!!lock)
+}
+function actRow(i,l=actions(S)){
+ const q=l[i]
+ return row('activity',i,pic(q.img),q.title,q.loc+(q.cost?' · '+q.cost+' 点':''),q.lock)
+}
+const contactName=k=>k==='xu'&&S.replies?.['3-2']===1?'猫有事找他':whoName[k];const navItems=[['home','住处'],['pin','外出'],['phone','手机'],['people','我的']]
+function homePage(){
+ const left=S.ap,day=S.day,cap=schedule(S)[0],place=S.place==='home'?(day===4?'sea':day===3?'hotel':day===5&&S.home!=='stay'?'flat':'home'):S.place
+ const num=Object.values(S.unread).filter(Boolean).length
+ draw('hub',`${pic(place,'bg')}<div class="shade"></div>${hud()}
+ <div class="hubmid"><div class="stamp">${DAYS[day]}　·　${['','清晨','上午','午后','下午','傍晚'][day]}</div><h1>${HEADS[day]}</h1>
+ ${btn('calendar',`<span>今日日程</span><strong>${cap[0]}　${fmt(cap[1])}</strong><small>${S.ap?'还有 '+S.ap+' 点自由行动，可直接赴约':'行程已满，可以赴约了'}</small>`,'ticket')}</div>
+ <div class="hubfoot">
+ ${btn('chatlist',`${pic('xu','face')}<span><strong>${fmt(contactName('xu'))}　·　${['','在餐厅','在公司','来探班','在海边','在剧院'][day]}</strong><small>${fmt(S.messages.xu.at(-1).txt)}</small></span>${icon('chat')}`,'contact')}
+ <div class="spots">${[['bed','卧室','a0'],['closet','衣帽间','shop'],['work','工作台','studio'],['talklist','约人聊聊','c0']].map(([a,t,src])=>btn(a,`${pic(src)}<b>${t}</b>`)).join('')}</div>
+ ${btn('begin',`赴约　·　${PLOT[day]}`,'solid')}
+ <nav>${navItems.map(([ic,t],i)=>btn(['here','places','phone','profile'][i],icon(ic,22)+t+(i===2&&num?`<b>${num}</b>`:''),'',i)).join('')}</nav></div>`)
+}
+function topicList(k=null){
+ const rows=TALKS.map((q,i)=>[q,i]).filter(([q])=>q.day<=S.day&&(!k||q.who===k))
+ const cv=rows.map(([q,i])=>row('talk',i,pic(q.who,'face'),q.title,whoName[q.who]+' · 三轮对话',S.used.includes(i)?'聊过了':S.ap<1?'行动不足':'')).join('')
+ sheet('约人聊聊',`<p class="dim">每次交谈用去 1 点行动。聊过的内容会保存在消息里。</p>`+(cv||'<p>新的话题明天解锁。</p>'),k?()=>chat(k):null)
+}
+function chat(k){
+ S.unread[k]=false;save()
+ let talk=S.talk,q=talk?TALKS[talk.id]:null
+ const log=S.messages[k].map((line,i,l)=>`${i===0||line.day!==l[i-1].day?`<div class="time">${DAYS[line.day]}</div>`:''}<div class="bubble ${line.me?'mine':''}">${pic(line.me?'me':k==='family'?'b0':k,'face')}<span>${fmt(line.txt)}</span></div>`).join('')
+ const act=k==='family'?btn('album',S.photo?'查看家宴相册':'查看家宴请柬','solid'):q?q.rounds[talk.turn][1].map(([t],i)=>btn('reply',fmt(t),'answer',i)).join(''):btn('topics','选择话题','solid',k)
+ sheet(contactName(k),`<div class="chatlog">${log}</div><div class="say">${act}</div>`,talk?null:()=>openPanel('chatlist'),!!talk)
+ $('.chatlog').scrollTop=$('.chatlog').scrollHeight
+}
+function openPanel(a,i){
+ const count=S?.ap||0
+ switch(a){
+ case 'chatlist':return sheet('消息',['xu','zhao','shen',...(S.messages.family?.length?['family']:[])].map(k=>row('chat',k,pic(k==='family'?'b0':k,'face'),(S.unread[k]?'●　':'')+contactName(k),S.messages[k].at(-1)?.txt||'暂无消息')).join(''),()=>openPanel('phone'))
+ case 'places':return sheet('出门走走',`<div class="banner">${pic('street')}<span>手头可用　${money(S.cash)}</span></div>`+[2,3,5,7,8,9].map(k=>actRow(k)).join(''))
+ case 'talklist':return topicList()
+ case 'bed':return sheet('卧室',`<div class="banner">${pic('bed')}<span>小猫又占了半张床</span></div>`+actRow(1)+actRow(4)+row('album','',icon('view'),'相册和信物')+row('bank','',icon('wallet'),'我的账户',money(S.cash)))
+ case 'work':return sheet('工作台',`<div class="banner">${pic('studio')}<span>电影《借住》</span></div>`+[0,6,10,4].map(k=>actRow(k)).join('')+row('calendar','',icon('cal'),'拍摄日历'))
+ case 'closet':return sheet('衣帽间',`<div class="banner">${pic('shop')}<span>今日穿搭　${outfits[S.outfit]}</span></div>`+Object.entries(outfits).map(([k,v])=>k==='ear'&&!S.jewel?actRow(9):row('wear',k,icon(k==='ear'?'gem':'bag'),v,k==='shirt'?'赵满借来的外套':'属于你的衣物',S.outfit===k?'已搭配':'')).join('')+`<p class="dim">可以随时换装。衣物会在部分剧情文字中出现，插画保留故事原造型。</p>`)
+ case 'phone':return sheet('我的手机',`<div class="handset">${pic('night','paper')}<div class="clock">${S.day===5?'16':S.day===4?'14':S.day===3?'13':'09'}:00<small>${DAYS[S.day]}　·　${TAGS[S.day]}</small></div><div class="apps">${[['chatlist','chat','消息'],['bank','wallet','银行'],['calendar','cal','日历'],['album','view','相册'],['work','pen','通告'],['rental','home','租房'],['closet','bag','衣橱'],['talklist','people','联系人'],['journal','book','手记']].map(([a,k,t])=>btn(a,`<i>${icon(k,26)}</i>${t}`)).join('')}</div></div>`)
+ case 'bank':return sheet('我的账户',`<div class="debit"><small>随时能走　·　个人储蓄</small><h2>${money(S.cash)}</h2><small>${fmt('{我}')}　　 ••••　0619</small></div><h3>收支明细</h3>${S.ledger.slice().reverse().map(([d,t,v])=>`<div class="pair"><span>${t}<small>${DAYS[d]}</small></span><b>${v>0?'+':'−'} ${money(Math.abs(v))}</b></div>`).join('')}`+row('rental','',icon('home'),'南窗公寓','查看租房计划'),()=>openPanel('phone'))
+ case 'rental':return sheet('南窗公寓',`<div class="banner">${pic('flat')}<span>朝南一室　·　可养猫</span></div><p>初八签约。月租 ¥6,300，押一付一。合租可平摊。${S.home?'已决定居住方案。':'首付款从自己的账户扣除。'}</p>`+[['独租',12600],['合租',6300]].map(([n,v])=>`<div class="pair">${n}　${money(v)}<b>${S.cash>=v?'资金足够':'还差 '+money(v-S.cash)}</b></div>`).join('')+(S.home?`<p>最后选择　${{own:'独租',shared:'与赵满合租',stay:'留在公馆'}[S.home]}</p>`:actRow(5))+row('bank','',icon('wallet'),'随时能走',money(S.cash)),()=>openPanel('phone'))
+ case 'calendar':return sheet('今日日程',`<p class="dim">${DAYS[S.day]}　·　剩余 ${count} 点自由行动</p>${schedule(S).map(([t,n])=>`<div class="pair"><b>${t}</b>${fmt(n)}</div>`).join('')}<p>${['','选择已经生效。试镜和晚饭会按这里的安排进行。','专注电影能多排练，接综艺能攒房租。','选择处理风波的方式，保留将来能用的证据。','今晚决定是否搬家。先确认押金是否够用。','开场前可以去备份原片，也能去面馆聊一聊。'][S.day]}</p>`+btn('begin','开始　·　'+PLOT[S.day],'solid'),()=>openPanel('phone'))
+ case 'album':return sheet('相册与信物',bookItems().map(([im,n,desc],i)=>row('item',i,pic(im),n,desc)).join(''),()=>openPanel('phone'))
+ case 'item':{const [im,n,desc]=bookItems()[i];return sheet(n,`${pic(im,'stillpic')}<p>${fmt(desc)}</p>`+(S.photo==='both'&&im==='b0'&&!S.share?btn('share','询问家人是否同意发布','solid'):''),()=>openPanel('album'))}
+ case 'profile':return sheet('我',`<div class="profile">${pic('me','face')}<div><b>${fmt('{我}')}</b><small>演员　·　${options[S.trait][0]}</small></div></div>${Object.entries(statText).map(([k,n])=>`<div class="pair">${n}<i class="meter"><b style="width:${S[k]}%"></b></i><strong>${S[k]}</strong></div>`).join('')}<p class="dim">演技 35 可争女主角。底气和团队默契都到 30 可和赵满合伙。恋爱关系由你亲口决定。</p>`+row('journal','',icon('book'),'往事回看')+row('ends','',icon('star'),'终章收藏')+row('saves','',icon('save'),'保存与读取')+row('settings','',icon('setting'),'设置与帮助'))
+ }
+}
+
+
+
+Object.assign(I,{
+ phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M10 5h4m-3 14h2',
+ cal:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4m-8 7h2m3 0h2m-7 3h2',
+ chat:'M21 11c0 5-4 8-9 8q-2 0-4-.6L3 21l1-5a8.5 8.5 0 1 1 17-5M8 11h.4m3.4 0h.4m3.4 0h.4',
+ wallet:'M4 7l12-4v4M4 7h16v13H4zM21 12h-5a2 2 0 0 0 0 4h5z',
+ next:'M9 6l6 6-6 6',back:'M15 6l-6 6 6 6',dots:'M5 12h.5m6.25 0h.5m6.25 0h.5'
+})
+const $=q=>document.querySelector(q),app=$('#app'),D=$('#pop'),music=$('#music'),notice=$('#notice')
+const clone=o=>JSON.parse(JSON.stringify(o))
+const memory={},storageKey='starhouse.2.',money=n=>'¥'+n.toLocaleString('zh-CN')
+const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))
+function raw(text){return String(text||'').replace(/许总/g,(S?.him||'许').slice(0,1)+'总').replace(/许家/g,(S?.him||'许').slice(0,1)+'家').replace(/许妈/g,(S?.him||'许').slice(0,1)+'妈').replace(/许爸/g,(S?.him||'许').slice(0,1)+'爸').replace(/许夫人/g,(S?.him||'许').slice(0,1)+'夫人').replace(/\{(我|小名|他)\}/g,(_,k)=>({我:S?.me||'连枂',小名:S?.nick||'枂枂',他:S?.him||'许时梵'}[k]))}
+const fmt=t=>h(raw(t)),pic=(im,c='')=>`<img draggable="false" class="${c}" alt="" src="${im}.webp">`
+const btn=(a,t,c='',i='',lock=false,label='')=>`<button type="button" class="${c}" data-a="${a}" data-i="${i}" ${lock?'disabled':''} ${label?'aria-label="'+label+'" title="'+label+'"':''}>${t}</button>`
+const round=(a,k,t)=>btn(a,icon(k),'round','',false,t)
+let S=null,undo=[],screen='',locked=false,back=null,confirm=null,timeout,typing,complete=null,trait=0,volatile=false,modalType='',tick=0,auto=false,autoTimer
+function read(k,d=null){try{return memory[k]??JSON.parse(localStorage.getItem(storageKey+k))??d}catch{return memory[k]??d}}
+function put(k,v){memory[k]=clone(v);try{localStorage.setItem(storageKey+k,JSON.stringify(v))}catch{if(!volatile){volatile=true;toast('浏览器未开放存储，关闭页面会丢失进度')}}}
+const prefs=read('prefs',{speed:25,music:false,volume:32,size:18,motion:true})
+function toast(t){clearTimeout(timeout);(D.open?D:document.body).append(notice);notice.textContent=t;notice.className='on';timeout=setTimeout(()=>notice.className='',2300)}
+function save(){if(!S)return;put('auto',S);put('undo',undo)}
+function snap(){undo.push(clone(S));if(undo.length>18)undo.shift()}
+function updatePrefs(){
+ document.documentElement.style.setProperty('--fs',prefs.size+'px')
+ document.body.classList.toggle('nomove',!prefs.motion)
+ music.volume=prefs.volume/100
+ document.querySelectorAll('.musicbtn').forEach(e=>{e.innerHTML=icon(prefs.music?'music':'mute',19);e.ariaLabel=prefs.music?'关闭音乐':'开启音乐'})
+}
+function listen(){
+ if(!prefs.music){music.pause();return}
+ music.play().catch(e=>{if(e.name==='AbortError')return;prefs.music=false;put('prefs',prefs);updatePrefs();toast('点右上角可重新开启音乐')})
+}
+function close(force=false){if(locked&&!force)return;locked=false;back=null;modalType='';if(D.open)D.close();if(S?.node==='hub'&&!S.talk&&screen==='hub'&&!force)homePage();else if(!force)autoNext()}
+function sheet(title,body,prev=null,lock=false){
+ if(complete)complete()
+ clearTimeout(autoTimer)
+ back=prev;locked=lock;modalType=title
+ D.innerHTML=`<header>${prev?round('back','back','上一级'):icon('star',24)}<h2>${fmt(title)}</h2>${lock?icon('chat',22):round('close','close','关闭')}</header><div class="pad">${body}</div>`
+ if(!D.open)D.showModal();$('.pad').scrollTop=0;updatePrefs()
+}
+function ask(t,f){confirm=f;sheet('请确认',`<p>${h(t)}</p><div class="duo">${btn('close','取消','plain')}${btn('yes','确定','solid')}</div>`)}
+function draw(k,t){
+ clearInterval(typing);complete=null;clearTimeout(autoTimer)
+ close(true);screen=k;app.className=k;app.innerHTML=t;app.scrollTop=0;updatePrefs()
+}
+const sound=()=>btn('sound',icon('mute'),'round musicbtn','','','音乐')
+const tophud=()=>`<header>${round('menu','dots','菜单')}<div class="hudtools">${sound()}${round('settings','setting','设置')}</div></header>`
+const hud=()=>`<div class="hud"><div>${round('menu','dots','菜单')}${btn('calendar',DAYS[S.day],'hudtxt')}</div>${btn('bank',money(S.cash),'hudtxt')}${btn('guide',icon('star',16)+' 行动 '+S.ap+'/'+S.max,'hudtxt')}${sound()}</div>`
+function landing(){
+ auto=false;S=null;undo=[]
+ const a=read('auto'),has=a?.me
+ draw('titlepage',`${pic('cover','bg')}<h1 class="hidden">笼中星光</h1><div class="veil"></div><div class="dust">${Array.from({length:19},(_,i)=>`<i style="left:${(i*31)%99}%;bottom:${(i*17)%73}%;animation-delay:-${i*1.9}s"></i>`).join('')}</div>
+ <div class="titleContent"><div class="tagline">我当他是金主，<br>他以为我们在谈恋爱。</div>
+ ${has?btn('resume','继续故事','gold')+`<div class="saveline">${h(a.me)}　·　${a.node==='end'?ends[a.final][0]:DAYS[a.day]+'　'+HEADS[a.day]}</div>`:btn('new','启　幕','gold')}
+ <div class="shelf">${has?btn('new','重开新局'):''}${btn('saves',icon('save',17)+'存档')}${btn('ends',icon('star',17)+'剧照')}${btn('settings',icon('setting',17)+'设置')}${sound()}</div></div>`)
+ ;['a0','a1','a2'].forEach(im=>(new Image).src=im+'.webp')
+}
+function setup(){
+ auto=false;trait=0
+ draw('setup',`${pic('a0','bg')}<div class="setupbody"><header>${round('home','back','封面')}<b>选 角 档 案</b>${sound()}</header>
+ <section class="intro"><small>女一号　/　你的故事</small><h1>请在请柬上署名</h1><p>你是演员，24 岁。除夕这天，有人邀请你去见家长，有人请你试一场回不了家的戏。</p>
+ <div class="inputrow">${pic('me','face')}<label>你的名字<input id="me" maxlength="6" value="连枂"></label><label>小名<input id="nick" maxlength="5" value="枂枂"></label></div>
+ <div class="inputrow">${pic('xu','face')}<label>同住的他　·　29 岁<input id="him" maxlength="6" value="许时梵"></label>${btn('rand',icon('random',18)+'换名','minor')}</div>
+ <h3>遇到难题时，你更习惯</h3>${options.map(([name,desc],i)=>btn('trait',`<b>${name}</b><span>${desc}</span>`,'trait '+(i?'':'marked'),i)).join('')}
+ ${btn('start','写下名字，走进故事','solid')}
+ </section></div>`)
+}
+function start(){
+ const names=['me','nick','him'].map((n,i)=>$('#'+n).value.trim()||['连枂','枂枂','许时梵'][i])
+ if(names.some(n=>!(/^[\u3400-\u9fffA-Za-z·]+$/u.test(n))))return toast('姓名请使用汉字、字母或间隔号')
+ if(names[0]===names[2])return toast('请为两位主角取不同的名字')
+ S={v:2,me:names[0],nick:names[1],him:names[2],trait,day:1,node:'wake',beat:0,ap:3,max:3,place:'home',skill:20,love:20,self:20,trust:20,outfit:'knit',messages:{xu:[],shen:[],zhao:[],family:[]},unread:{},cash:3800,ledger:[[1,'片酬结余',3800]],done:[],used:[],log:[],time:Date.now(),stills:[],talk:null}
+ S[options[trait][2]]+=7;undo=[];save();render()
+}
+function change(data={}){
+ for(let [k,v] of Object.entries(data)){
+ if(k in statText)S[k]=Math.max(0,Math.min(100,S[k]+v))
+ else if(k==='cash'){S.cash+=v;S.ledger.push([S.day,data.why||'入账',v])}
+ else if(k!=='why')S[k]=v
+ }
+}
+function eventLog(who,text){S.log.push([S.day,who,text])}
+function goto(k){
+ S.beat=0
+ if(k.startsWith('hub')){auto=false;arrive(+k[3])}
+ else S.node=k
+ if(k==='end'){auto=false;const found=read('found',{});found[S.final]=clone(S);put('found',found)}
+ save();render()
+}
+function render(){
+ if(S.node==='hub'){homePage();if(S.talk)chat(TALKS[S.talk.id].who);return}
+ if(S.node==='end')return ending()
+ const [beats,target]=episode(S),[im,w,text]=beats[S.beat]
+ const last=S.beat===beats.length-1,choices=last&&Array.isArray(target)
+ const incoming=S.node==='wake'&&last,call=S.node==='call'||S.node==='msg'&&S.beat===0
+ const title=whoName[w]||w
+ const sub=call?'来电　·　赵满':incoming?'经纪人来电':({wake:im==='hotel'?'三个月前 · 酒会':'江湾公馆',early:'摄影棚',studio:'摄影棚',dine:'许家老宅',taken:'许家老宅',remote:'许家 · 客房',test:S.route==='dinner'?'许家 · 视频试镜':'《借住》试镜棚',cut:'《借住》试镜',car:'归途 · 飘雪',eve:'零点 · 公馆',offerDone:im==='flat'?'房东发来的视频':'旧城 · 面馆',crew:im==='hotel'?'剧组酒店':'海城片场',proof:im==='hotel'?'剧组酒店':'返程',move:'临海片场',rent:im==='flat'?'南窗公寓':'临海片场',keys:im==='c3'?'南窗公寓':'江湾公馆',answer:im==='c3'?'南窗公寓':'江湾公馆',epilogue:'尾声'})[S.node]||TAGS[S.day]
+ const tools=`<div class="storyhead">${round('menu','dots','菜单')}<div><b>${DAYS[S.day]}</b>　${fmt(sub)}</div>${sound()}</div>`
+ const buttons=choices?`<div class="choices">${target.map(([label,to,d,lock],i)=>btn('pick',`<span>${fmt(label)}</span>${lock?`<small>${icon('lock',13)}${h(lock)}</small>`:''}`,'choice',i,!!lock)).join('')}</div>`:`<div class="advance">${btn('next',`<b>轻触继续</b>${icon('next',16)}`)}</div>`
+ draw('scene',`${pic(im,'bg shot '+im)}<div class="shade"></div>${tools}
+ ${incoming?`<div class="incoming">${pic('zhao','face')}<strong>赵满</strong><span>经纪人　·　来电</span></div>`:''}
+ <div class="stage">${title?`<div class="actor">${fmt(title)}</div>`:''}<p id="line"></p>${buttons}
+ <footer>${btn('journal',icon('book',16)+'回看')}${btn('undo',icon('rewind',16)+'回溯','',null,!undo.length)}${btn('auto',auto?'停止自动':'自动播放')}${btn('skip','跳到选择')}</footer></div>`)
+ const full=raw(text),el=$('#line')
+ function finish(){clearInterval(typing);el.textContent=full;complete=null;autoNext()}
+ if(!prefs.speed||!prefs.motion||choices)finish()
+ else{
+ let p=0;complete=finish;el.textContent=full[0]
+ typing=setInterval(()=>{if(++p>=full.length)finish();else el.textContent=full.slice(0,p+1)},prefs.speed)
+ }
+ let im2=beats[S.beat+1]?.[0]
+ if(im2&&im2!==im)(new Image).src=im2+'.webp'
+}
+function autoNext(){
+ clearTimeout(autoTimer)
+ if(auto&&screen==='scene'&&!D.open&&!complete&&$('[data-a=next]'))autoTimer=setTimeout(()=>progress(),Math.max(1550,$('#line').textContent.length*78))
+}
+function progress(choice=null,skip=false){
+ if(complete&&!skip&&choice===null){complete();return}
+ let [b,n]=episode(S),last=S.beat===b.length-1
+ if(last&&Array.isArray(n)&&choice===null){if(skip)toast('这里需要你做决定');return}
+ if(last&&Array.isArray(n)){if(!n[choice]||n[choice][3])return;snap()}
+ const [im,w,line]=b[S.beat]
+ eventLog(whoName[w]||w,line)
+ if(/^[a-d]\d$/.test(im)&&!S.stills.includes(im)){S.stills.push(im);put('seen',[...new Set([...read('seen',[]),im])])}
+ if(!last){S.beat++;if(!skip){save();render()};return}
+ if(Array.isArray(n)){let [text,k,data]=n[choice];eventLog('我的选择',text);change(data);n=k}
+ goto(n)
+}
+function skipTo(){
+ auto=false;clearTimeout(autoTimer)
+ for(let j=0;j<45&&screen==='scene';j++){
+ const [bs,d]=episode(S)
+ if(S.beat===bs.length-1&&Array.isArray(d)){save();render();break}
+ progress(null,true)
+ }
+}
+function ending(){
+ const [name,im]=ends[S.final]
+ const rel={yes:'正式交往',wait:'慢慢了解',no:'回到朋友'}[S.rel],home={own:'南窗独居',shared:'好友合租',stay:'留在公馆'}[S.home]
+ draw('ending',`${pic(im,'bg shot')}<div class="shade"></div>${tophud()}<div class="finish">
+ <small>终　章　 ·　 ${fmt('{我}')} 的故事</small><h1>${name}</h1><p>${rel}　·　${home}　·　${S.final===0?'已公开':'未公开关系'}</p>
+ <p class="caption">收录 ${S.stills.length} 张剧照　/　账户 ${money(S.cash)}</p>
+ ${btn('ends','查看剧照和结局','solid')}<div class="duo">${btn('undo','回到上个决定','plain','',!undo.length)}${btn('home','回到封面','plain')}</div></div>`)
+}
+
+function settings(){
+ sheet('游玩设置',`<div class="pair">背景音乐${btn('sound',prefs.music?'开启':'关闭','minor')}</div>
+ <label class="pair">音量<input type="range" min="0" max="100" id="volume" value="${prefs.volume}"></label>
+ ${[['字号','size',['小','中','大'],[16,18,21]],['字速','speed',['慢','快','即显'],[55,25,0]]].map(([n,k,ls,vs])=>`<div class="pair">${n}<div class="duo">${ls.map((t,i)=>btn(k,t,'minor '+(prefs[k]===vs[i]?'marked':''),vs[i])).join('')}</div></div>`).join('')}
+ <div class="pair">画面动效${btn('move',prefs.motion?'开启':'关闭','minor')}</div>`+row('guide','',icon('book'),'玩法与说明')+`<p class="dim">本作纯属虚构。画面含 AI 辅助创作，资金与通告均为游戏模拟。进度仅保存在当前浏览器。</p>`)
+}
+function gallery(){
+ const found=read('found',{}),a=read('auto'),photos=[...new Set([...read('seen',[]),...(a?.stills||[]),...Object.values(found).flatMap(x=>x.stills)])]
+ sheet('剧照与终章',`<p class="dim">终章　${Object.keys(found).length} / ${ends.length}　　剧情画面　${photos.length} / 16</p>`+ends.map(([n,m,hint],i)=>row('review',i,found[i]?pic(m):icon('lock'),found[i]?n:'未解锁',found[i]?found[i].me+' · 回看终章':hint,found[i]?'':'未达成')).join('')+`<div class="gallery">${photos.map(im=>btn('showpic',pic(im),'',im)).join('')}</div>`)
+}
+function slots(){
+ sheet('存档与读档',`<p class="dim">${volatile?'当前仅能临时保存。':'存档只保存在这台设备的当前浏览器。'}每次推进都会自动记录，另有三份手动存档。</p>`+
+ ['auto','1','2','3'].map((k,i)=>{const r=read(k);return `<div class="slot"><div><small>${i?'手动存档 '+i:'自动存档'}</small><b>${r?h(r.me)+' · '+(r.node==='end'?ends[r.final][0]:DAYS[r.day]):'空白'}</b><small>${r?h(HEADS[r.day])+'　'+money(r.cash):''}</small></div>${S&&i?btn('store','保存','minor',k):''}${r?btn('load','读取','minor',k):''}</div>`}).join('')+`<p class="dim">可回到菜单回溯最近的选择或自由行动。开新局会保留手动存档和已收集的结局。</p>`)
+}
+function journal(){
+ let list=S.log.slice()
+ if(screen==='scene'){let [,w,t]=episode(S)[0][S.beat];list.push([S.day,whoName[w]||w,t])}
+ sheet('我的手记',list.map(([d,w,t],i)=>`${list[i-1]?.[0]!==d?`<h3>${DAYS[d]}　·　${HEADS[d]}</h3>`:''}<p>${w?`<strong>${fmt(w)}　</strong>`:''}${fmt(t)}</p>`).join(''))
+ $('.pad').scrollTop=$('.pad').scrollHeight
+}
+function restore(s,history=[]){S=clone(s);undo=clone(history);auto=false;save();render()}
+function handle(a,i){
+ const n=Number(i),current=screen
+ switch(a){
+ case 'home':return landing()
+ case 'new':return read('auto')?ask('新一局会覆盖自动存档。手动存档和已解锁结局会保留。',setup):setup()
+ case 'rand':{const q=[['顾星禾','小禾','沈隽'],['叶初晴','晴晴','陈时宴'],['秦书月','月月','周泊川'],['连枂','枂枂','许时梵']].filter(r=>r[0]!==$('#me').value)
+ const [m,nm,g]=q[Math.floor(Math.random()*q.length)];$('#me').value=m;$('#nick').value=nm;$('#him').value=g;return}
+ case 'trait':trait=n;document.querySelectorAll('.trait').forEach((el,k)=>el.classList.toggle('marked',n===k));return
+ case 'start':return start()
+ case 'resume':return restore(read('auto'),read('undo',[]))
+ case 'menu':return sheet('笼中星光',row('saves','',icon('save'),'存档与读档')+row('journal','',icon('book'),'剧情回顾')+row('undo','',icon('rewind'),'回溯上次决定','',undo.length?'':'暂无记录')+row('ends','',icon('star'),'剧照与终章')+row('settings','',icon('setting'),'游玩设置')+row('home','',icon('home'),'回到封面','保留自动存档'))
+ case 'journal':return journal();case 'ends':return gallery()
+ case 'review':{
+  const r=read('found')[i],old=S
+  S=r;const lines=lateStory({...r,node:'epilogue'})[0].map(([,w,t])=>`<p>${fmt(t)}</p>`).join('')
+  sheet(ends[i][0],pic(ends[i][1],'stillpic')+lines,gallery);S=old;return
+ }
+ case 'showpic':return sheet('剧照',pic(i,'stillpic'),gallery)
+ case 'saves':return slots()
+ case 'store':{const f=()=>{put(i,S);slots();toast('存档成功')};return read(i)?ask('覆盖这份手动存档吗？',f):f()}
+ case 'load':{const f=()=>restore(read(i),i==='auto'?read('undo',[]):[]);return i==='auto'?f():ask('读取后会替换当前自动存档。',f)}
+ case 'undo':if(undo.length)return ask('回到上次选择或行动之前？之后的自动进度会被改写。',()=>{let v=undo.pop();restore(v,undo)});return
+ case 'close':return close()
+ case 'back':return back?back():close()
+ case 'yes':return confirm?.()
+ case 'settings':return settings()
+ case 'guide':return sheet('玩法说明',`<h3>五个日子，六段终章</h3><p>轻触画面补全文字，再点继续。跳到选择会保留沿途的故事记录。点左上角菜单可存档和回溯。</p><h3>你的自由时间</h3><p>每天可以工作、外出、换装或找人聊天。自由行动不是必做任务，点「赴约」就能开始重要剧情。赴约会结束当天自由时段。</p><h3>手机里的生活</h3><p>消息里能选话题，日历会显示今天的约定。初八决定住处，提前在银行确认自己的存款。相册保存了属于这条路线的信物。</p><p>关系、住处和工作各自决定。想解锁事业线，在告白时选暂缓或只做朋友，试着提升演技、默契和底气。</p>`)
+ case 'sound':prefs.music=!prefs.music;listen();break
+ case 'speed':case 'size':prefs[a]=n;break
+ case 'move':prefs.motion=!prefs.motion;break
+ case 'auto':auto=!auto;$('.stage [data-a=auto]').textContent=auto?'停止自动':'自动播放';autoNext();return
+ case 'next':return progress()
+ case 'pick':return progress(n)
+ case 'skip':return skipTo()
+ case 'begin':{const F=()=>{snap();goto(nextEvent())};return F()}
+ case 'here':return homePage()
+ case 'activity':{
+ const q=actions(S)[i];if(!q||q.lock)return
+ snap();S.ap-=q.cost;S.done.push(q.id);change(q.delta)
+ eventLog(q.title,q.txt);save();homePage()
+ sheet(q.title,`<div class="banner">${pic(q.img)}<span>${q.loc}</span></div><p>${fmt(q.txt)}</p><div class="pillbox">${Object.entries(q.delta).filter(([k])=>k in statText||k==='cash').map(([k,v])=>`<small>${k==='cash'?money(v):statText[k]+' +'+v}</small>`).join('')}</div>`+btn('close','收好这一刻','solid'));return}
+ case 'wear':snap();S.outfit=i;save();openPanel('closet');toast('已搭配');return
+ case 'share':snap();S.share=true;if(S.messages.family?.length){noteMsg('family','我能在首映那天发这张牵手照吗？只发这一张。',true);noteMsg('family','许妈妈　可以呀。我和你叔叔都同意，等你们自己想发的时候再发。')}noteMsg('xu','妈妈说，想发就发。她只关心你能不能把她拍得再高一点。');save();openPanel('album');toast('已收到家人的回复');return
+ case 'chat':return chat(i)
+ case 'topics':return topicList(i)
+ case 'talk':{
+ const q=TALKS[n]
+ if(S.ap<=0||S.used.includes(n))return
+ snap();S.ap--;S.talk={id:n,turn:0};noteMsg(q.who,q.rounds[0][0]);chat(q.who);return}
+ case 'reply':{
+ const t=S.talk,q=TALKS[t.id],[r,f,d]=q.rounds[t.turn][1][i]
+ ;(S.replies??={})[t.id+'-'+t.turn]=n;noteMsg(q.who,r,true);noteMsg(q.who,f);change(d);t.turn++;if(t.turn<q.rounds.length)noteMsg(q.who,q.rounds[t.turn][0])
+ if(t.turn===q.rounds.length){S.used.push(t.id);eventLog('消息 · '+q.title,'和'+whoName[q.who]+'的对话已保存在手机里。');S.talk=null}
+ return chat(q.who)}
+ default:return openPanel(a,i)
+ }
+ put('prefs',prefs);updatePrefs();if(modalType==='游玩设置')settings()
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]')
+ if(b&&!b.disabled)handle(b.dataset.a,b.dataset.i)
+ else if(e.target===D)close()
+ else if(!D.open&&screen==='scene'&&e.target.closest('#app')&&$('[data-a=next]'))progress()
+})
+D.addEventListener('cancel',e=>{e.preventDefault();close()})
+document.addEventListener('input',e=>{if(e.target.id==='volume'){prefs.volume=+e.target.value;updatePrefs();put('prefs',prefs)}})
+document.addEventListener('pointerdown',()=>{if(prefs.music)listen()},{once:true})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){music.pause();clearTimeout(autoTimer)}else{listen();autoNext()}})
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.isComposing||e.altKey||e.ctrlKey||D.open||screen!=='scene')return
+ if(e.key==='Escape')handle('menu')
+ if((e.code==='Space'||e.key==='Enter')&&$('[data-a=next]')){e.preventDefault();progress()}
+ if('123'.includes(e.key))document.querySelectorAll('[data-a=pick]')[+e.key-1]?.click()
+})
+landing()
+
+</script></body></html>
